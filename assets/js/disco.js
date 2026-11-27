@@ -1,11 +1,11 @@
-/* EVOXFIT Fitness Health Club Maia — início: visita 3D ao ginásio (gym3d.bundle.js) + painel de números e texto por passos.
+/* EVOXFIT Fitness Health Club — início: visita 3D ao ginásio (gym3d.bundle.js) + painel de números e texto por passos.
    O 3D vive numa janela arredondada; o texto fica ao lado, nunca por cima da animação.
    Sem JS ou sem WebGL (ou com ?calmo no endereço): a janela mostra uma imagem e os passos aparecem em lista. */
 (function () {
   "use strict";
   var sec = document.querySelector("[data-disc]");
   if (!sec) return;
-  var reduce = /[?&]calmo\b/.test(location.search);
+  var reduce = !!window.EVOXCALM || /[?&]calmo\b/.test(location.search);
   var C = window.EVOX || {};
   function en() { return window.EVOXLANG === "en"; }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -21,7 +21,7 @@
     sec.classList.add("disc-live");
     /* o 3D só é carregado quando há movimento; sem WebGL o pacote não faz nada e fica a imagem */
     var sc = document.createElement("script");
-    sc.src = "assets/js/gym3d.bundle.js";
+    sc.src = sec.getAttribute("data-gl-src") || ((C.assets || "assets/") + "js/gym3d.bundle.js");
     document.body.appendChild(sc);
   }
 
@@ -30,12 +30,13 @@
   if (!rec.length) { for (var k in (C.rececao || {})) { if ((C.rececao[k] || []).length) { rec = C.rececao[k]; break; } } }
   var rs = rec.length ? hh(rec[0][0]) : 8, re = rec.length ? hh(rec[rec.length - 1][1]) : 21;
   arcR.style.strokeDashoffset = String(-rs);
-  var eq = C.equip || [], tot = eq.reduce(function (a, g) { return a + g.n; }, 0) || 1, GAP = 2.2, acc = 0, bLen = [];
-  arcB.forEach(function (el, i) {
-    var n = eq[i] ? eq[i].n : tot / 4, len = Math.max(0.6, n / tot * (100 - GAP * arcB.length));
+  /* anel B: um segmento por espaço da visita (entrada, máquinas, sala de aulas, sauna), todos iguais */
+  var GAP = 2.2, acc = 0, bLen = [];
+  arcB.forEach(function (el) {
+    var len = (100 - GAP * arcB.length) / arcB.length;
     bLen.push(len); el.style.strokeDashoffset = String(-acc); acc += len + GAP;
   });
-  var rate = (C.nota || 4.7) / 5 * 100;
+  var rate = C.nota ? C.nota / 5 * 100 : 100;
   function dash(el, len, total) { el.style.strokeDasharray = len.toFixed(2) + " " + (total - len).toFixed(2); }
 
   function apply(s) {
@@ -52,14 +53,9 @@
     swapT = setTimeout(function () {
       coreL.textContent = label;
       core.classList.remove("swap");
-      var m = /^(\d+)([.,](\d+))?$/.exec(text);
-      if (!m || !animate || reduce) { coreB.textContent = text; return; }
-      var dec = m[3] ? m[3].length : 0, v = parseFloat(text.replace(",", ".")), t0 = performance.now(), D = 1100;
-      (function step(now) {
-        var p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3), x = (v * e).toFixed(dec);
-        coreB.textContent = en() ? x : x.replace(".", ",");
-        if (p < 1) cntRaf = requestAnimationFrame(step);
-      })(t0);
+      /* mostra sempre o valor final (sem contar a partir de zero, que passava por valores errados como «2,9 no Google»);
+         a transição é só o fade do .swap */
+      coreB.textContent = en() ? text.replace(",", ".") : text;
     }, animate ? 260 : 0);
   }
   function coreFor(s, animate) {

@@ -1,4 +1,4 @@
-/* EVOXFIT Fitness Health Club Maia — marcação do primeiro treino só nas horas em que a receção está aberta.
+/* EVOXFIT Fitness Health Club — marcação de visita ou primeiro treino só nas horas em que a receção está aberta.
    O horário vem de window.EVOX.rececao (gerado a partir de _fonte/site.json): { "0": [], "1": [["08:00","21:00"]], ... } (0 = domingo). */
 (function () {
   "use strict";
@@ -122,7 +122,7 @@
       if (go) {
         if (sel.d && sel.t != null) {
           go.classList.remove("is-off");
-          go.setAttribute("href", "primeiro-treino.html?d=" + iso(sel.d) + "&t=" + fmt(sel.t));
+          go.setAttribute("href", "marcar.html?d=" + iso(sel.d) + "&t=" + fmt(sel.t));
           if (goText) goText.textContent = (en() ? "Continue: " : "Continuar: ") + dayLabel(sel.d, false) + " " + sel.d.getDate() + " " + MO[en() ? "en" : "pt"][sel.d.getMonth()] + " · " + fmt(sel.t);
         } else { go.classList.add("is-off"); }
       }

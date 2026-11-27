@@ -1,12 +1,16 @@
-/* EVOXFIT Fitness Health Club Maia — comportamento partilhado (idioma, menu, cabeçalho, transições, mapa, galeria) */
+/* EVOXFIT Fitness Health Club — comportamento partilhado (idioma, menu, cabeçalho, transições, mapa, galeria, movimento) */
 (function () {
   "use strict";
   var doc = document.documentElement, body = document.body;
   doc.classList.remove("no-js");
   var C = window.EVOX || {};
-  var reduce = /[?&]calmo\b/.test(location.search);
-  /* O movimento do site não depende da definição do sistema "reduzir movimento" (em muitos PCs vem ligada de origem); quem preferir calma abre o endereço com ?calmo. */
+  /* O movimento do site não depende da definição do sistema "reduzir movimento" (em muitos PCs vem ligada de origem).
+     Quem prefere menos movimento usa o botão "Menos movimento" (fica guardado) ou abre o endereço com ?calmo. */
+  var calmStored = (function () { try { return localStorage.getItem("evox-calmo") === "1"; } catch (e) { return false; } })();
+  var reduce = /[?&]calmo\b/.test(location.search) || calmStored;
+  window.EVOXCALM = reduce;
   if (reduce) document.documentElement.classList.add("calmo");
+  if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed");
   window.EVOXLANG = "pt";
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -40,11 +44,30 @@
     a.href = "https://wa.me/" + (C.wa || "351961382108") + "?text=" + encodeURIComponent(msg);
   }
   doc.dataset.titlePt = document.title;
-  var saved = store("evox-lang");
+  /* Páginas dos clubes têm o idioma no endereço (data-lang + botões com data-href); as páginas de demo trocam no próprio ecrã. */
+  var fixed = doc.dataset.lang;
+  var saved = fixed || store("evox-lang");
   applyLang(saved === "en" ? "en" : "pt");
   document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { store("evox-lang", b.dataset.lang); applyLang(b.dataset.lang); });
+    b.addEventListener("click", function () {
+      if (b.dataset.href) { if (b.dataset.lang !== window.EVOXLANG) { store("evox-lang", b.dataset.lang); location.href = b.dataset.href; } return; }
+      store("evox-lang", b.dataset.lang); applyLang(b.dataset.lang);
+    });
   });
+
+  /* ---------- Menos movimento (botão sempre visível) ---------- */
+  function paintCalm() {
+    document.querySelectorAll("[data-calm]").forEach(function (b) {
+      b.setAttribute("aria-pressed", reduce ? "true" : "false");
+      var l = b.querySelector("[data-calm-label]");
+      if (l) { if (l.dataset.pt === undefined) l.dataset.pt = l.innerHTML; var ptT = reduce ? "Movimento normal" : "Menos movimento", enT = reduce ? "Normal motion" : "Less motion"; l.dataset.pt = ptT; l.dataset.en = enT; l.innerHTML = window.EVOXLANG === "en" ? enT : ptT; }
+    });
+  }
+  document.querySelectorAll("[data-calm]").forEach(function (b) {
+    b.addEventListener("click", function () { store("evox-calmo", reduce ? "0" : "1"); var u = location.pathname + location.search.replace(/[?&]calmo\b/, "") + location.hash; location.href = u; });
+  });
+  document.addEventListener("evox:lang", paintCalm);
+  paintCalm();
 
   /* ---------- Menu móvel ---------- */
   var menu = document.querySelector(".mobile-menu");

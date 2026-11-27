@@ -21,14 +21,10 @@
   var counts = [].slice.call(document.querySelectorAll("[data-count]"));
   function fmt(v, dec) { var t = v.toFixed(dec); return en() ? t : t.replace(".", ","); }
   counts.forEach(function (el) { el._v = parseFloat(el.dataset.count); el._d = parseInt(el.dataset.dec || "0", 10); });
+  /* O valor final está sempre visível: nunca se mostra um valor intermédio (ex.: «2,9 no Google»). A entrada é só um fade. */
   function runCount(el) {
-    if (reduce) { el.textContent = fmt(el._v, el._d); el._done = true; return; }
-    var t0 = performance.now(), D = 1400;
-    (function step(now) {
-      var p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(el._v * e, el._d);
-      if (p < 1) requestAnimationFrame(step); else el._done = true;
-    })(t0);
+    el.textContent = fmt(el._v, el._d); el._done = true;
+    if (!reduce && el.animate) el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
   if (hasIO) {
     var co = new IntersectionObserver(function (es) {

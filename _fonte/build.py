@@ -1,27 +1,26 @@
-"""Gera as páginas estáticas do site EVOXFIT Fitness Health Club Maia (UNO Studio).
+"""Gera o site EVOXFIT Fitness Health Club (demo v2 · UNO Studio).
 
-Cada ficheiro em _fonte/pages/*.html começa com um comentário JSON:
-<!--{"file":"maia.html","title":"...","title_en":"...","desc":"...","nav":"inicio","body":"page-home"}-->
-Os dados do ginásio (telefone, morada, nota Google, horário da receção, equipamento...) estão em _fonte/site.json.
-Placeholders de texto: {{tel}} {{tel_e164}} {{wa}} {{morada}} {{cp}} {{plus}} {{ig}} {{rota}} {{ficha}} {{nota}} {{n}} ...
-Placeholders de ícone: {{icon:phone}} {{icon:arrow}} ...
-Blocos gerados a partir do site.json: {{BOOK}} {{BOOK_FORM}} {{EQ_SUMMARY}} {{EQ_FULL}} {{EQ_TOTAL}} {{HOURS}} {{RECECAO_TAG}} {{EQ_TAG}} {{TEAM}} {{GALERIA}} {{FOTOS}}
-Se existirem fotografias em assets/img/gym-*.jpg ou assets/img/evox-*.jpg, aparecem nas galerias.
+Dois clubes (Maia e Aveiro), dois idiomas (PT na raiz, EN em /en/), páginas estáticas.
+  python3 _fonte/build.py
+
+Dados:    _fonte/site.json   (clubes, zonas, planos)
+Conteúdo: _fonte/pages.py    (cada página é uma função que devolve (meta, corpo))
+O PT está no HTML; o EN em data-en="…" (o JS troca ao carregar; nas páginas /en/ a língua inicial já é EN).
 """
-import json, os, re, glob, html
+import json, os, re, glob, html, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
 S = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
+CLUBS = S['clubes']
+MARCA = S['marca']
+BASE_URL = (MARCA.get('base_url') or '').rstrip('/')
 
-NAV = [
-    ("inicio", "maia.html", "Início", "Home"),
-    ("ginasio", "o-ginasio.html", "O ginásio", "The gym"),
-    ("maquinas", "maquinas.html", "Máquinas", "Equipment"),
-    ("equipa", "equipa.html", "Equipa", "Team"),
-    ("treino", "primeiro-treino.html", "Primeiro treino", "First workout"),
-    ("contactos", "contactos.html", "Contactos", "Contact"),
-]
+def esc(s): return html.escape(str(s), quote=True)
+def bi(pt, en, tag='span', cls=''):
+    c = f' class="{cls}"' if cls else ''
+    return f'<{tag}{c} data-en="{esc(en)}">{pt}</{tag}>'
 
 def svg(body, extra=''):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"{extra}>{body}</svg>'
@@ -48,20 +47,48 @@ ICON = {
     "right": svg('<path d="M9 5l7 7-7 7"/>'),
     "check": svg('<path d="M5 12.5l4.5 4.5L19 7"/>'),
     "cal": svg('<rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'),
+    "mail": svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/>'),
+    "sheet": svg('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/>'),
+    "swap": svg('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>'),
+    "edit": svg('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/>'),
+    "chart": svg('<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>'),
+    "calm": svg('<path d="M3 12h4l2-5 4 10 2-5h6"/>'),
 }
 
-BRAND = '<a class="brand" href="maia.html" aria-label="EVOXFIT Fitness Health Club Maia, página inicial" data-en-aria="EVOXFIT Fitness Health Club Maia, home"><img src="assets/img/logo-evoxfit-128.png" width="40" height="40" alt=""><span class="sub">MAIA</span></a>'
+# ---------------------------------------------------------------- contexto
+class Ctx:
+    """Uma página a gerar: idioma, clube e caminho de saída."""
+    def __init__(self, lang, club, outpath):
+        self.lang, self.club, self.out = lang, club, outpath
+        self.K = CLUBS[club] if club else None
+        self.depth = outpath.count('/')
+        self.P = '../' * self.depth
+    @property
+    def en(self): return self.lang == 'en'
+    def asset(self, p): return self.P + 'assets/' + p
+    def img(self, name):
+        """As ilustrações com a placa «MAIA» têm versão própria para o Aveiro (placa «AVEIRO»)."""
+        if self.club == 'aveiro' and name in ('ev-fachada.jpg', 'ev-exterior.jpg', 'ev-entrada.jpg'): name = name.replace('.jpg', '-aveiro.jpg')
+        return self.asset('img/' + name)
+    def home(self): return 'index.html'
+    def other(self):
+        o = [k for k in CLUBS if k != self.club][0]
+        return o
 
-def esc(s): return html.escape(s, quote=True)
+def _rel(frm, to):
+    return os.path.relpath(to, os.path.dirname(frm) or '.').replace(os.sep, '/')
 
-# ---------------------------------------------------------------- dados
+def out_for(lang, club, file):
+    return ('en/' if lang == 'en' else '') + (club + '/' if club else '') + file
+
+# ---------------------------------------------------------------- dados dos clubes
 DAYS_PT = {1: "Segunda-feira", 2: "Terça-feira", 3: "Quarta-feira", 4: "Quinta-feira", 5: "Sexta-feira", 6: "Sábado", 0: "Domingo"}
 DAYS_EN = {1: "Monday", 2: "Tuesday", 3: "Wednesday", 4: "Thursday", 5: "Friday", 6: "Saturday", 0: "Sunday"}
+ABB_PT = {1: "Seg", 2: "Ter", 3: "Qua", 4: "Qui", 5: "Sex", 6: "Sáb", 0: "Dom"}
+ABB_EN = {1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 0: "Sun"}
 ORDER = [1, 2, 3, 4, 5, 6, 0]
-REC = S['rececao']; EQ = S['equipamento']
 
-def _spans(dias):
-    """Agrupa dias consecutivos com o mesmo horário: [inicio, fim, horario]."""
+def spans(dias):
     out = []
     for d in ORDER:
         h = dias.get(str(d), [])
@@ -70,180 +97,155 @@ def _spans(dias):
         else: out.append([d, d, key])
     return out
 
-def hours_html():
-    def name(d, lang): return (DAYS_PT if lang == 'pt' else DAYS_EN)[d]
+def hours_html(K):
+    dias = K['rececao']['dias']
     def label(a, b, lang):
-        if a == b: return name(a, lang)
-        if lang == 'pt': return name(a, 'pt') + ' a ' + name(b, 'pt').split('-')[0].lower()
-        return name(a, 'en') + ' to ' + name(b, 'en')
-    rows_pt = ''.join(f'<li><span>{label(a, b, "pt")}</span><b>{k or "Fechada"}</b></li>' for a, b, k in _spans(REC['dias']))
-    rows_en = ''.join(f'<li><span>{label(a, b, "en")}</span><b>{k or "Closed"}</b></li>' for a, b, k in _spans(REC['dias']))
+        n = DAYS_PT if lang == 'pt' else DAYS_EN
+        if a == b: return n[a]
+        return (n[a] + ' a ' + n[b].split('-')[0].lower()) if lang == 'pt' else (n[a] + ' to ' + n[b])
+    rows_pt = ''.join(f'<li><span>{label(a, b, "pt")}</span><b>{k or "Fechada"}</b></li>' for a, b, k in spans(dias))
+    rows_en = ''.join(f'<li><span>{label(a, b, "en")}</span><b>{k or "Closed"}</b></li>' for a, b, k in spans(dias))
     return ('<div class="hours-card"><h3 data-en="Gym access">Acesso ao ginásio</h3><ul class="hours"><li><span data-en="Every day">Todos os dias</span><b data-en="24 hours">24 horas</b></li></ul></div>'
             f'<div class="hours-card"><h3 data-en="Reception">Receção</h3><ul class="hours" data-en="{esc(rows_en)}">{rows_pt}</ul></div>')
 
-
-ABB_PT = {1: "Seg", 2: "Ter", 3: "Qua", 4: "Qui", 5: "Sex", 6: "Sáb", 0: "Dom"}
-ABB_EN = {1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 0: "Sun"}
-
-def rec_line():
-    """Resumo curto do horário da receção, ex.: Seg–Sex 08:00–21:00 · Sáb 09:00–13:00."""
+def rec_line(K):
     def lab(a, b, ab): return ab[a] if a == b else ab[a] + '–' + ab[b]
-    sp = [(a, b, k) for a, b, k in _spans(REC['dias']) if k]
+    sp = [(a, b, k) for a, b, k in spans(K['rececao']['dias']) if k]
     pt = ' · '.join(f'{lab(a, b, ABB_PT)} {k.replace("; ", " e ")}' for a, b, k in sp)
     en = ' · '.join(f'{lab(a, b, ABB_EN)} {k.replace("; ", " and ")}' for a, b, k in sp)
     return f'<span data-en="{esc(en)}">{pt}</span>'
 
-def eq_legend():
-    out = []
-    for g in EQ['grupos']:
-        n = sum(x['n'] for x in g['itens'])
-        out.append(f'<li class="lg lg--{g["id"]}"><i></i><span data-en="{esc(g["en"])}">{g["pt"]}</span><b>{n}</b></li>')
-    return '<ul class="disc-legend">' + ''.join(out) + '</ul>'
+def rec_core(K):
+    w = K['rececao']['dias'].get('1') or next((v for v in K['rececao']['dias'].values() if v), [])
+    return (w[0][0][:2] + '–' + w[-1][1][:2]) if w else '—'
 
-def rec_core():
-    w = REC['dias'].get('1') or next((v for v in REC['dias'].values() if v), [])
-    if not w: return '—'
-    return w[0][0][:2] + '–' + w[-1][1][:2]
+def rec_tag(K):
+    if not K['rececao'].get('exemplo'): return ''
+    return bi('Horário de exemplo, a confirmar com o ginásio', 'Sample hours, to be confirmed with the gym', 'span', 'chip chip--note')
 
-def rating_num():
-    return float(str(S['nota']).replace(',', '.'))
+def ex_tag(pt, en):
+    return bi(pt, en, 'span', 'chip chip--note')
 
-def eq_total():
-    return sum(i['n'] for g in EQ['grupos'] for i in g['itens'])
+def nota_num(K): return float(str(K['nota']).replace(',', '.')) if K.get('nota') else 0
 
-def eq_tag():
-    if not EQ.get('exemplo'): return ''
-    return '<span class="chip chip--note" data-en="Sample list, to be replaced by the real inventory">Lista de exemplo, a substituir pelo inventário real</span>'
+def wa_msg(K, lang):
+    return MARCA['wa_msg_' + lang].replace('{cidade}', K['cidade' if lang == 'pt' else 'cidade_en'])
 
-def rec_tag():
-    if not REC.get('exemplo'): return ''
-    return '<span class="chip chip--note" data-en="Sample hours, to be confirmed with the gym">Horário de exemplo, a confirmar com o ginásio</span>'
+def wa_link(K, pt, en, cls='btn', inner='', extra=''):
+    href = f"https://wa.me/{K['whatsapp']}?text=" + __import__('urllib.parse', fromlist=['quote']).quote(pt)
+    return f'<a class="{cls}" href="{href}" data-wa="{esc(pt)}" data-wa-en="{esc(en)}" target="_blank" rel="noopener"{extra}>{inner}</a>'
 
-def eq_summary():
-    cards = []
-    for i, g in enumerate(EQ['grupos']):
-        n = sum(x['n'] for x in g['itens'])
-        top = ', '.join(x['pt'] for x in g['itens'][:3]); top_en = ', '.join(x['en'] for x in g['itens'][:3])
-        cards.append(f'<a class="eq-card rv" style="--d:{i*0.08:.2f}s" href="maquinas.html#{g["id"]}"><span class="eq-n" data-count="{n}">{n}</span><h3 data-en="{esc(g["en"])}">{g["pt"]}</h3><p data-en="{esc(top_en)}…">{top}…</p><span class="eq-go">{ICON["up"]}</span></a>')
-    return '<div class="eq-grid">' + ''.join(cards) + '</div>'
+def morada_txt(K):
+    return f"{K['morada']}, {K['codigo_postal']}" if K['morada'] else ''
 
-def eq_full():
-    blocks = []
-    for g in EQ['grupos']:
-        n = sum(x['n'] for x in g['itens'])
-        rows = ''.join(f'<li><span data-en="{esc(x["en"])}">{x["pt"]}</span><b>{x["n"]}</b></li>' for x in g['itens'])
-        blocks.append(f'<article class="eq-block rv" id="{g["id"]}"><header><h2 data-en="{esc(g["en"])}">{g["pt"]}</h2><span class="eq-total"><b>{n}</b><i data-en="units">unidades</i></span></header><ul class="eq-list">{rows}</ul></article>')
-    return '<div class="eq-full">' + ''.join(blocks) + '</div>'
+# ---------------------------------------------------------------- configuração inline (por clube)
+def config_js(c):
+    K = c.K
+    cfg = {"lang": c.lang, "assets": c.P + 'assets/'}
+    if K:
+        cfg.update({"club": c.club, "nome": K['nome'], "cidade": K['cidade'], "cidadeEn": K['cidade_en'], "wa": K['whatsapp'],
+                    "tel": K['telefone_e164'], "telDisplay": K['telefone'], "rota": K['google_rota'],
+                    "rececao": K['rececao']['dias'], "rececaoExemplo": bool(K['rececao'].get('exemplo')),
+                    "rececaoNota": {"pt": "Horário de exemplo, a confirmar com o ginásio.", "en": "Sample hours, to be confirmed with the gym."},
+                    "zonas": len(S['zonas']), "nota": nota_num(K), "avaliacoes": K['n_avaliacoes'],
+                    "planos": [{"id": p['id'], "pt": p['pt'], "en": p['en']} for p in S['planos']],
+                    "clubes": {k: {"nome": v['nome'], "cidade": v['cidade'], "wa": v['whatsapp']} for k, v in CLUBS.items()}})
+    else:
+        cfg.update({"wa": CLUBS['maia']['whatsapp'], "clubes": {k: {"nome": v['nome'], "cidade": v['cidade'], "wa": v['whatsapp']} for k, v in CLUBS.items()}})
+    return '<script>window.EVOX=' + json.dumps(cfg, ensure_ascii=False) + ';</script>'
 
-def eq_list():
-    rows = ''.join(f'<li><span data-en="{esc(g["en"])}">{g["pt"]}</span><b>{sum(x["n"] for x in g["itens"])}</b></li>' for g in EQ['grupos'])
-    return f'<ul>{rows}</ul>' + ('<p class="small" data-en="Sample list, to be replaced by the real inventory.">Lista de exemplo, a substituir pelo inventário real.</p>' if EQ.get('exemplo') else '')
+# ---------------------------------------------------------------- cabeçalho do documento
+def schema_gym(c):
+    K = c.K
+    d = {"@context": "https://schema.org", "@type": "ExerciseGym", "name": "EVOXFIT Fitness Health Club " + K['cidade'],
+         "description": "Ginásio aberto 24 horas, todos os dias." if not c.en else "Gym open 24 hours, every day.",
+         "telephone": K['telefone_e164'], "image": (BASE_URL + '/' if BASE_URL else c.P) + "assets/og.png",
+         "address": {"@type": "PostalAddress", "addressLocality": K['cidade'], "addressCountry": "PT"},
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}],
+         "hasMap": K['google_ficha'], "inLanguage": c.lang, "slogan": "We Got This"}
+    if K['morada']:
+        d["address"].update({"streetAddress": K['morada'], "postalCode": K['codigo_postal'].split(' ')[0]})
+    if K.get('lat'):
+        d["geo"] = {"@type": "GeoCoordinates", "latitude": K['lat'], "longitude": K['lng']}
+    if K['instagram']: d["sameAs"] = [K['instagram']]
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
-def book_html(mode):
-    go = ('<a class="btn btn--y btn--big" data-go href="primeiro-treino.html"><span data-go-text data-en="Continue to booking">Continuar a marcação</span>' + ICON['arrow'] + '</a>') if mode == 'link' else ''
-    return f'''<div class="book" data-book data-mode="{mode}">
-  <div class="book-step"><span class="book-k" data-en="1 · Choose the day">1 · Escolha o dia</span><div class="book-days" data-days role="radiogroup" aria-label="Dia" data-en-aria="Day"></div></div>
-  <div class="book-step"><span class="book-k" data-en="2 · Choose the time (reception hours)">2 · Escolha a hora (horário da receção)</span><div class="book-slots" data-slots role="radiogroup" aria-label="Hora" data-en-aria="Time"></div></div>
-  <div class="book-bar" aria-hidden="true"><div class="bar-track"><i data-bar></i></div><div class="bar-scale"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div></div>
-  <p class="book-note" data-note aria-live="polite"></p>
-  {go}
-</div>'''
-
-def team_html():
-    roles = [("Receção", "Reception", "desk"), ("Treinadores", "Trainers", "dumbbell"), ("Acompanhamento", "Member support", "users"), ("Gestão", "Management", "user")]
-    cards = ''.join(
-        f'<article class="team-card rv" style="--d:{i*0.08:.2f}s"><span class="avatar" aria-hidden="true">{ICON[ic]}</span><h3 data-en="{en}">{pt}</h3><p data-en="Name and photo to be added.">Nome e fotografia a acrescentar.</p></article>'
-        for i, (pt, en, ic) in enumerate(roles))
-    return f'<div class="team-grid">{cards}</div>'
-
-# ---------------------------------------------------------------- substituições
-def subst(text):
-    rep = {
-        '{{tel}}': S['telefone'], '{{tel_e164}}': S['telefone_e164'], '{{wa}}': S['whatsapp'],
-        '{{morada}}': S['morada'], '{{cp}}': S['codigo_postal'], '{{plus}}': S['plus_code'],
-        '{{ig}}': S['instagram'], '{{rota}}': S['google_rota'], '{{ficha}}': S['google_ficha'],
-        '{{mapa}}': S['google_mapa_embed'], '{{nota}}': S['nota'], '{{n}}': str(S['n_avaliacoes']),
-        '{{data_av}}': S['avaliacoes_data'], '{{EQ_TOTAL}}': str(eq_total()),
-        '{{REC_LINE}}': rec_line(), '{{REC_CORE}}': rec_core(), '{{EQ_LEGEND}}': eq_legend(), '{{BOOK}}': book_html('link'), '{{BOOK_FORM}}': book_html('form'), '{{HOURS}}': hours_html(),
-        '{{EQ_SUMMARY}}': eq_summary(), '{{EQ_LIST}}': eq_list(), '{{PORTFOLIO_LINK}}': portfolio_link('uno-link'), '{{EQ_FULL}}': eq_full(), '{{EQ_TAG}}': eq_tag(), '{{RECECAO_TAG}}': rec_tag(), '{{TEAM}}': team_html(),
-        '{{PORTEFOLIO}}': S.get('portefolio_url') or '#uno',
-    }
-    for k, v in rep.items(): text = text.replace(k, v)
-    for k, v in ICON.items(): text = text.replace('{{icon:' + k + '}}', v)
-    return text
-
-WA_MSG_PT = "Olá! Gostaria de obter mais informações sobre o EVOXFIT Fitness Health Club Maia."
-WA_MSG_EN = "Hello! I would like to obtain more information about EVOXFIT Fitness Health Club Maia."
-
-def head(m):
-    ld = ''
-    if m.get('ldjson'):
-        data = {
-            "@context": "https://schema.org", "@type": "ExerciseGym", "name": "EVOXFIT Fitness Health Club Maia",
-            "telephone": S['telefone_e164'], "sameAs": [S['instagram'], S['google_ficha']],
-            "address": {"@type": "PostalAddress", "streetAddress": S['morada'], "postalCode": "4470-605", "addressLocality": "Maia", "addressCountry": "PT"},
-            "geo": {"@type": "GeoCoordinates", "latitude": S['lat'], "longitude": S['lng']},
-            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}],
-        }
-        ld = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+def head(c, m):
+    title = m['title_en'] if c.en else m['title']
+    desc = m['desc_en'] if c.en else m['desc']
+    alts = ''
+    if BASE_URL and m.get('alt_pt') and m.get('alt_en'):
+        alts = (f'<link rel="canonical" href="{BASE_URL}/{m["alt_en"] if c.en else m["alt_pt"]}">'
+                f'<link rel="alternate" hreflang="pt-PT" href="{BASE_URL}/{m["alt_pt"]}">'
+                f'<link rel="alternate" hreflang="en" href="{BASE_URL}/{m["alt_en"]}">'
+                f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}/{m["alt_pt"]}">')
+    ld = schema_gym(c) if (m.get('ldjson') and c.K) else ''
+    lang_attr = ' data-lang="en"' if c.en else (' data-lang="pt"' if c.club or m.get('fixlang') else '')
+    robots = '<meta name="robots" content="noindex,nofollow">' if m.get('noindex') else ''
     return f'''<!doctype html>
-<html lang="pt-PT" class="no-js" data-title-en="{esc(m['title_en'])}">
+<html lang="{'en' if c.en else 'pt-PT'}" class="no-js"{lang_attr} data-title-en="{esc(m['title_en'])}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(m['title'])}</title>
-<meta name="description" content="{esc(m['desc'])}">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#1f1f23">
+{robots}
 <meta property="og:type" content="website">
-<meta property="og:title" content="{esc(m['title'])}">
-<meta property="og:description" content="{esc(m['desc'])}">
-<meta property="og:image" content="assets/og.png">
-<meta property="og:locale" content="pt_PT">
-<link rel="icon" href="assets/img/logo-evoxfit-128.png" type="image/png">
-<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{c.asset('og.png')}">
+<meta property="og:locale" content="{'en_GB' if c.en else 'pt_PT'}">
+<link rel="icon" href="{c.asset('img/logo-evoxfit-128.png')}" type="image/png">
+<link rel="preload" href="{c.asset('fonts/archivo-wdth.woff2')}" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-anim")</script>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="{c.asset('css/style.css')}">
+<link rel="stylesheet" href="{c.asset('css/v2.css')}">
+{alts}
 {ld}
 </head>'''
 
-# ---------------------------------------------------------------- abertura UNO Studio
-PILLS = [("Estratégia", "Strategy"), ("Conteúdo", "Content"), ("Imagem", "Image"), ("Websites", "Websites"), ("Resultados", "Results"), ("Redes sociais", "Social media"), ("Marca", "Brand")]
-def _row(rev):
-    items = ''.join(f'<span class="uno-pill" data-en="{en}">{pt}</span>' for pt, en in PILLS)
-    return f'<div class="uno-row{" rev" if rev else ""}" aria-hidden="true"><div class="uno-track">{items}{items}{items}</div></div>'
+# ---------------------------------------------------------------- navegação
+NAV = [
+    ("inicio", "index.html", "Início", "Home"),
+    ("planos", "planos.html", "Planos", "Plans"),
+    ("aulas", "aulas.html", "Aulas", "Classes"),
+    ("equipa", "equipa.html", "Equipa", "Team"),
+    ("inscricao", "pre-inscricao.html", "Pré-inscrição", "Pre-enrol"),
+    ("contactos", "contactos.html", "Contactos", "Contact"),
+]
 
-UNO = f'''<div class="uno" data-uno role="dialog" aria-label="UNO Studio" aria-modal="true">
-  <div class="uno-top"><span class="uno-chip"><b>UNO Studio</b> · <span data-en="Digital marketing">Marketing digital</span></span><button class="uno-skip" type="button" data-uno-skip data-en="Skip">Saltar</button></div>
-  <div class="uno-rows">{_row(False)}{_row(True)}{_row(False)}</div>
-  <div class="uno-card" data-uno-card>
-    <div class="uno-mark" aria-label="UNO">UNO<i></i></div>
-    <p class="uno-tag" data-en="Digital marketing studio">Estúdio de marketing digital</p>
-    <p class="uno-for" data-en="We created this website for EVOXFIT Fitness Health Club">Criámos este website para o EVOXFIT Fitness Health Club</p>
-  </div>
-  <div class="uno-bot"><span class="uno-count"><b data-uno-count>000</b>%</span><span class="uno-bar"><i data-uno-bar></i></span></div>
-</div>'''
+def lang_switch(c, page_file):
+    """Botões PT/EN. Nas páginas de clube levam à página equivalente na outra língua."""
+    tgt = {l: _rel(c.out, out_for(l, c.club, page_file)) for l in ('pt', 'en')}
+    return (f'<div class="lang" role="group" aria-label="Idioma" data-en-aria="Language">'
+            f'<button type="button" data-lang="pt" data-href="{tgt["pt"]}" aria-pressed="{"false" if c.en else "true"}">PT</button>'
+            f'<button type="button" data-lang="en" data-href="{tgt["en"]}" aria-pressed="{"true" if c.en else "false"}">EN</button></div>')
 
-# ---------------------------------------------------------------- cabeçalho, rodapé
-LANG = '<div class="lang" role="group" aria-label="Idioma" data-en-aria="Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>'
+def brand(c):
+    K = c.K
+    return (f'<a class="brand" href="index.html" aria-label="EVOXFIT Fitness Health Club {K["cidade"]}" data-en-aria="EVOXFIT Fitness Health Club {K["cidade_en"]}, home">'
+            f'<img src="{c.asset("img/logo-evoxfit-128.png")}" width="40" height="40" alt=""><span class="sub">{K["cidade"].upper()}</span></a>')
 
-def header(active):
-    links = '\n'.join(
-        f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""} data-en="{en}">{pt}</a>'
-        for key, href, pt, en in NAV)
-    mlinks = '\n'.join(
-        f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}><span data-en="{en}">{pt}</span>{ICON["arrow"]}</a>'
-        for key, href, pt, en in NAV)
-    mlinks += f'\n<a href="index.html"><span data-en="Switch gym">Mudar de ginásio</span>{ICON["arrow"]}</a>'
+def header(c, active, page_file):
+    K = c.K
+    links = '\n'.join(f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""} data-en="{en}">{pt}</a>' for key, href, pt, en in NAV)
+    mlinks = '\n'.join(f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}><span data-en="{en}">{pt}</span>{ICON["arrow"]}</a>' for key, href, pt, en in NAV)
+    o = CLUBS[c.other()]
+    sw = f'../{c.other()}/{page_file}'
+    mlinks += f'\n<a href="{sw}"><span data-en="Switch to {o["cidade_en"]}">Ver {o["cidade"]}</span>{ICON["swap"]}</a>'
+    gate = '../index.html' if not c.en else '../index.html'
     return f'''<a class="skip" href="#conteudo" data-en="Skip to content">Saltar para o conteúdo</a>
 <header class="hdr">
   <div class="hdr-pill">
-    {BRAND}
+    {brand(c)}
     <nav class="hdr-nav" aria-label="Principal" data-en-aria="Main">
 {links}
     </nav>
     <div class="hdr-r">
-      {LANG}
-      <a class="btn btn--y btn--sm hdr-cta" href="primeiro-treino.html"><span data-en="Book workout">Marcar treino</span></a>
+      <a class="club-sw" href="{sw}" aria-label="Mudar para {o['cidade']}" data-en-aria="Switch to {o['cidade_en']}">{ICON['swap']}<span data-en="{o['cidade_en']}">{o['cidade']}</span></a>
+      {lang_switch(c, page_file)}
+      <a class="btn btn--y btn--sm hdr-cta" href="marcar.html"><span data-en="Book a visit">Marcar visita</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Menu" data-en-aria="Menu">{ICON['menu']}</button>
     </div>
   </div>
@@ -251,131 +253,115 @@ def header(active):
 <div class="mobile-menu" id="menu-movel" role="dialog" aria-label="Menu" data-en-aria="Menu">
   <div class="sheet-menu">
     <div class="top">
-      {BRAND}
+      {brand(c)}
       <button class="close-btn" type="button" aria-label="Fechar" data-en-aria="Close">{ICON['close']}</button>
     </div>
     <nav aria-label="Menu" data-en-aria="Menu">
 {mlinks}
     </nav>
     <div class="bottom">
-      {LANG}
-      <a class="btn btn--y" href="tel:{S['telefone_e164']}">{ICON['phone']}<span data-en="Call {S['telefone']}">Ligar {S['telefone']}</span></a>
+      {lang_switch(c, page_file)}
+      <a class="btn btn--y" href="marcar.html"><span data-en="Book a visit">Marcar visita</span></a>
     </div>
   </div>
 </div>'''
 
-def final_cta():
+def final_cta(c):
     return f'''<section class="sheet sheet--y final-cta" aria-labelledby="final-titulo">
   <div class="wrap">
-    <p class="eyebrow" data-en="First workout">Primeiro treino</p>
-    <h2 id="final-titulo" class="rv" data-en="Schedule your first workout.">Agende o seu primeiro treino.</h2>
-    <p class="lead rv" data-en="Choose a day and a time within the reception hours. We confirm by message.">Escolha um dia e uma hora dentro do horário da receção. Confirmamos por mensagem.</p>
+    <p class="eyebrow" data-en="First step">Primeiro passo</p>
+    <h2 id="final-titulo" class="rv" data-en="Join {c.K['cidade_en']}. <span class='y'>We got this.</span>">Entre no EVOXFIT {c.K['cidade']}. <span class="y">We got this.</span></h2>
+    <p class="lead rv" data-en="Leave your details with no payment. The reception gets back to you.">Deixe os seus dados, sem pagamento. A receção entra em contacto.</p>
     <div class="actions rv" style="--d:.1s">
-      <a class="btn btn--ink btn--big" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span>{ICON['arrow']}</a>
-      <a class="btn btn--ghost btn--big" href="tel:{S['telefone_e164']}">{ICON['phone']}<span>{S['telefone']}</span></a>
+      <a class="btn btn--ink btn--big" href="pre-inscricao.html"><span data-en="Pre-enrol">Fazer pré-inscrição</span>{ICON['arrow']}</a>
+      <a class="btn btn--ghost btn--big" href="marcar.html">{ICON['cal']}<span data-en="Book a visit">Marcar visita</span></a>
     </div>
   </div>
 </section>'''
 
 def portfolio_link(cls='uno-link'):
-    url = S.get('portefolio_url') or ''
+    url = MARCA.get('portefolio_url') or ''
     if url: return f'<a class="{cls}" href="{url}" target="_blank" rel="noopener" data-en="UNO Studio portfolio">Portefólio UNO Studio</a>'
     return f'<a class="{cls}" href="#uno" data-en="UNO Studio portfolio">Portefólio UNO Studio</a>'
 
-def watermark():
-    url = S.get('portefolio_url') or '#uno'
-    ext = ' target="_blank" rel="noopener"' if S.get('portefolio_url') else ''
-    return f'<a class="uno-wm" href="{url}"{ext} aria-label="Website por UNO Studio" data-en-aria="Website by UNO Studio" title="Website por UNO Studio"><span>UNO</span><i></i></a>'
-
-def footer(active):
-    PORT_URL = S.get('portefolio_url') or '#uno'
-    PORT_EXT = ' target="_blank" rel="noopener"' if S.get('portefolio_url') else ''
+def footer(c, active, page_file, extra_scripts):
+    K = c.K
+    PORT_URL = MARCA.get('portefolio_url') or '#uno'
+    PORT_EXT = ' target="_blank" rel="noopener"' if MARCA.get('portefolio_url') else ''
     pages = '\n'.join(f'<li><a href="{href}" data-en="{en}">{pt}</a></li>' for key, href, pt, en in NAV)
-    dock = '' if active == 'treino' else (f'<div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:{S["telefone_e164"]}" aria-label="Ligar" data-en-aria="Call">{ICON["phone"]}</a>'
-                                           f'<a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span>{ICON["arrow"]}</a></div>')
+    pages += f'\n<li><a href="faq.html" data-en="FAQ">Perguntas frequentes</a></li>'
+    pages += f'\n<li><a href="marcar.html" data-en="Book a visit">Marcar visita</a></li>'
+    dock = '' if active in ('inscricao', 'marcar') else (f'<div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:{K["telefone_e164"]}" aria-label="Ligar" data-en-aria="Call">{ICON["phone"]}</a>'
+                                           f'<a class="btn btn--y" href="pre-inscricao.html"><span data-en="Pre-enrol">Fazer pré-inscrição</span>{ICON["arrow"]}</a></div>')
+    morada = f'<p class="small">{morada_txt(K)}</p>' if K['morada'] else '<p class="small" data-en="Address to be confirmed.">Morada a confirmar.</p>'
+    ig = f'<li><a href="{K["instagram"]}" target="_blank" rel="noopener">Instagram</a></li>' if K['instagram'] else ''
+    pt_msg, en_msg = wa_msg(K, 'pt'), wa_msg(K, 'en')
+    wa = f'<li><a href="https://wa.me/{K["whatsapp"]}?text={pt_msg.replace(" ", "%20")}" data-wa="{esc(pt_msg)}" data-wa-en="{esc(en_msg)}" target="_blank" rel="noopener">WhatsApp</a></li>'
+    soon = (f'<li><span class="soon-li">{bi("Trabalha connosco", "Careers", "span")} · {bi("em breve", "soon", "span")}</span></li>'
+            f'<li><span class="soon-li">{bi("Dicas e artigos", "Tips and articles", "span")} · {bi("em breve", "soon", "span")}</span></li>')
+    o = CLUBS[c.other()]
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="foot-brand">
-        {BRAND}
-        <p data-en="WE GOT THIS">WE GOT THIS</p>
-        <p class="small">{S['morada']}, {S['codigo_postal']}</p>
+        {brand(c)}
+        <p>WE GOT THIS</p>
+        <p class="sign">Excellence Without Borders</p>
+        {morada}
       </div>
       <div><h3 data-en="Pages">Páginas</h3><ul>{pages}</ul></div>
       <div><h3 data-en="Contact">Contactos</h3><ul>
-        <li><a href="tel:{S['telefone_e164']}" data-en="Call {S['telefone']}">Ligar {S['telefone']}</a></li>
-        <li><a href="https://wa.me/{S['whatsapp']}?text={WA_MSG_PT.replace(' ', '%20')}" data-wa="{esc(WA_MSG_PT)}" data-wa-en="{esc(WA_MSG_EN)}" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="{S['instagram']}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="{S['google_ficha']}" target="_blank" rel="noopener" data-en="Google reviews">Avaliações no Google</a></li>
-        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
+        <li><a href="tel:{K['telefone_e164']}" data-en="Call {K['telefone']}">Ligar {K['telefone']}</a></li>
+        {wa}
+        {ig}
+        <li><a href="{K['google_ficha']}" target="_blank" rel="noopener" data-en="Google Maps">Google Maps</a></li>
+        <li><a href="../{c.other()}/{page_file}" data-en="Switch to {o['cidade_en']}">Ver {o['cidade']}</a></li>
       </ul></div>
-      <div><h3 data-en="Find us">Onde estamos</h3><ul>
-        <li><a href="{S['google_rota']}" target="_blank" rel="noopener" data-en="Get directions">Como chegar</a></li>
-        <li><a href="contactos.html" data-en="Opening hours">Horários</a></li>
+      <div><h3 data-en="More">Mais</h3><ul>
+        {soon}
+        <li><a href="{c.P}area-da-equipa.html" data-en="Team area (demo)">Área da equipa (demo)</a></li>
+        <li><a href="{c.P}relatorio.html" data-en="Results report (demo)">Relatório de resultados (demo)</a></li>
       </ul></div>
     </div>
     <div class="uno-band" id="uno">
       <span class="uno-big" aria-hidden="true">UNO.</span>
       <div><p class="uno-by"><span data-en="Website created by">Website criado pela</span> <b>UNO Studio</b></p><p class="small" data-en="Digital marketing studio. Strategy, content, image and websites.">Estúdio de marketing digital. Estratégia, conteúdo, imagem e websites.</p></div>
-      <a class="btn btn--y btn--sm" href="{PORT_URL}"{PORT_EXT} data-en="See our portfolio">Ver o nosso portefólio</a>
+      <a class="btn btn--uno btn--sm" href="{PORT_URL}"{PORT_EXT} data-en="See our portfolio">Ver o nosso portefólio</a>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> EVOXFIT Fitness Health Club Maia · <span data-en="3D scenes are illustrative; photos and posters belong to EVOXFIT.">Cenas 3D ilustrativas; fotografias e cartazes são da EVOXFIT.</span></span>
-      {portfolio_link()}
+      <span>© <span data-year>2026</span> EVOXFIT Fitness Health Club · <span data-en="Demo: 3D scenes and images are illustrative; items marked “example” are not real data.">Demo: cenas 3D e imagens ilustrativas; o que tem a etiqueta «exemplo» não é real.</span></span>
+      <span class="fb-r"><button class="calm-btn" type="button" data-calm aria-pressed="false">{ICON['calm']}<span data-calm-label data-en="Less motion">Menos movimento</span></button>{portfolio_link()}</span>
     </div>
   </div>
 </footer>
 {dock}
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/anim.js" defer></script>
-<script src="assets/js/agendar.js" defer></script>'''
+{config_js(c)}
+<script src="{c.asset('js/main.js')}"></script>
+<script src="{c.asset('js/anim.js')}" defer></script>
+{extra_scripts}'''
 
-# ---------------------------------------------------------------- galerias (fotografias reais)
-def _imgs():
-    base = os.path.join(OUT, 'assets', 'img')
-    return sorted(glob.glob(os.path.join(base, 'evox-*.jpg')) + glob.glob(os.path.join(base, 'gym-*.jpg')))
-
-LIGHTBOX = '''<div class="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia" data-en-aria="Photo"><img alt=""><button class="lb-close" type="button" aria-label="Fechar" data-en-aria="Close">{{icon:close}}</button><button class="lb-prev" type="button" aria-label="Anterior" data-en-aria="Previous">{{icon:left}}</button><button class="lb-next" type="button" aria-label="Seguinte" data-en-aria="Next">{{icon:right}}</button></div>'''
-
-ALTS = {
- 'evox-01': ('Treinador EVOXFIT com t-shirt da marca, no ginásio.', 'EVOXFIT coach wearing the brand t-shirt, in the gym.'),
- 'evox-02': ('Vista geral da sala de treino EVOXFIT, com zonas de máquinas e pesos livres.', 'Overview of the EVOXFIT training floor, with machine and free-weight areas.'),
- 'evox-03': ('Treino assistido numa máquina de peito, num ginásio EVOXFIT.', 'Assisted workout on a chest press machine at an EVOXFIT gym.'),
- 'evox-04': ('Sócia a treinar pernas com halteres no ginásio EVOXFIT.', 'Member training legs with dumbbells at the EVOXFIT gym.'),
- 'evox-05': ('Equipa e sócios EVOXFIT juntos na sala de treino.', 'EVOXFIT team and members together on the training floor.'),
- 'evox-06': ('Sócio a treinar bíceps com haltere no ginásio EVOXFIT.', 'Member training biceps with a dumbbell at the EVOXFIT gym.'),
- 'evox-07': ('Personal trainer EVOXFIT a limpar o equipamento, em ambiente de treino.', 'EVOXFIT personal trainer cleaning equipment on the gym floor.'),
-}
-
-def _photo_buttons(imgs):
-    out = []
-    for p in imgs:
-        rel = os.path.relpath(p, OUT).replace(os.sep, '/')
-        key = os.path.splitext(os.path.basename(p))[0]
-        pt, en = ALTS.get(key, ('EVOXFIT Fitness Health Club Maia', 'EVOXFIT Fitness Health Club Maia'))
-        try:
-            from PIL import Image
-            with Image.open(p) as im: w, h = im.size
-        except Exception:
-            w, h = 4, 5
-        out.append(f'<button type="button" data-full="{rel}" style="--ar:{w}/{h}" aria-label="Ver fotografia" data-en-aria="View photo"><img src="{rel}" alt="{pt}" data-en-alt="{en}" width="{w}" height="{h}" loading="lazy" decoding="async"></button>')
-    return out
-
-def gallery_html():
-    return fotos_html()
-
-def fotos_html():
-    imgs = _imgs()
-    if not imgs:
-        print('AVISO: sem fotografias reais em assets/img/evox-*.jpg ou gym-*.jpg — a galeria não é mostrada.')
-        return ''
-    items = '\n'.join(_photo_buttons(imgs))
+# ---------------------------------------------------------------- imagens ilustrativas (nunca pessoas identificáveis)
+def gallery_html(c):
+    imgs = [("ev-fachada.jpg", "Fachada do ginásio, em ilustração", "Gym façade, illustrated"),
+            ("ev-entrada.jpg", "Entrada, em ilustração", "Entrance, illustrated"),
+            ("ev-equipamento.jpg", "Zona de máquinas, em ilustração", "Machine area, illustrated"),
+            ("ev-ambiente.jpg", "Ambiente da sala, em ilustração", "Room atmosphere, illustrated"),
+            ("ev-espaco.jpg", "Sala de treino, em ilustração", "Training floor, illustrated"),
+            ("ev-exterior.jpg", "Exterior à noite, em ilustração", "Exterior at night, illustrated")]
+    from PIL import Image
+    btns = []
+    for f, pt, en in imgs:
+        rel = c.img(f)
+        with Image.open(os.path.join(OUT, 'assets', 'img', rel.split('/img/')[1])) as im: w, h = im.size
+        btns.append(f'<button type="button" data-full="{rel}" style="--ar:{w}/{h}" aria-label="Ver imagem" data-en-aria="View image"><img src="{rel}" alt="{pt}" data-en-alt="{en}" width="{w}" height="{h}" loading="lazy" decoding="async"></button>')
+    lb = (f'<div class="lightbox" role="dialog" aria-modal="true" aria-label="Imagem" data-en-aria="Image"><img alt=""><button class="lb-close" type="button" aria-label="Fechar" data-en-aria="Close">{ICON["close"]}</button>'
+          f'<button class="lb-prev" type="button" aria-label="Anterior" data-en-aria="Previous">{ICON["left"]}</button><button class="lb-next" type="button" aria-label="Seguinte" data-en-aria="Next">{ICON["right"]}</button></div>')
     return f'''<section class="sheet sheet--2 photos" aria-labelledby="fotos-titulo">
   <div class="wrap head">
     <div>
       <p class="eyebrow" data-en="Gallery">Galeria</p>
       <h2 id="fotos-titulo" data-en="The EVOXFIT <span class='y'>world.</span>">O mundo <span class="y">EVOXFIT.</span></h2>
+      <p class="small" style="margin-top:14px" data-en="Illustrations (no real photos yet). Photos of members only with written authorisation.">Ilustrações (ainda sem fotografias reais). Fotografias de sócios só com autorização escrita.</p>
     </div>
     <div class="strip-ctl">
       <button type="button" data-strip-prev aria-label="Anterior" data-en-aria="Previous">{ICON['left']}</button>
@@ -383,38 +369,50 @@ def fotos_html():
     </div>
   </div>
   <div class="strip" data-strip data-photos>
-{items}
+{chr(10).join(btns)}
   </div>
 </section>
-{LIGHTBOX}'''
+{lb}'''
 
-def write_config_js():
-    cfg = {"nome": S['nome'], "wa": S['whatsapp'], "tel": S['telefone_e164'], "telDisplay": S['telefone'],
-           "rota": S['google_rota'], "ig": S['instagram'], "rececao": REC['dias'], "rececaoExemplo": bool(REC.get('exemplo')),
-           "rececaoNota": {"pt": REC.get('nota_pt', ''), "en": REC.get('nota_en', '')},
-           "equip": [{"id": g["id"], "n": sum(x["n"] for x in g["itens"])} for g in EQ["grupos"]], "nota": rating_num(), "avaliacoes": S["n_avaliacoes"]}
-    with open(os.path.join(OUT, 'assets', 'js', 'config.js'), 'w', encoding='utf-8') as f:
-        f.write('/* Gerado por _fonte/build.py a partir de _fonte/site.json — não editar à mão */\nwindow.EVOX = ' + json.dumps(cfg, ensure_ascii=False) + ';\n')
+# ---------------------------------------------------------------- escrita
+def js_tags(c, names):
+    return '\n'.join(f'<script src="{c.asset("js/" + n + ".js")}" defer></script>' for n in names)
+
+def write(outpath, content):
+    full = os.path.join(OUT, outpath)
+    os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
+    open(full, 'w', encoding='utf-8').write(content)
+    return outpath
+
+def render_club_page(c, fn):
+    meta, body = fn(c)
+    meta.setdefault('body', 'page-inner')
+    page_file = os.path.basename(c.out)
+    scripts = js_tags(c, meta.get('js', []))
+    cta = final_cta(c) if meta.get('cta', True) else ''
+    page = (head(c, meta) + f'\n<body class="{meta["body"]} page-{meta["nav"]}">\n' + header(c, meta['nav'], page_file)
+            + '\n<main id="conteudo">\n' + body + '\n</main>\n' + cta + '\n' + footer(c, meta['nav'], page_file, scripts) + '\n</body>\n</html>\n')
+    return page
 
 def build():
-    write_config_js()
-    gal = gallery_html(); fotos = fotos_html()
-    for path in sorted(glob.glob(os.path.join(HERE, 'pages', '*.html'))):
-        src = open(path, encoding='utf-8').read()
-        m = re.match(r'<!--(\{.*?\})-->\s*', src, re.S)
-        meta = json.loads(m.group(1)); body = src[m.end():]
-        body = body.replace('{{GALERIA}}', gal).replace('{{FOTOS}}', fotos)
-        intro = UNO if meta.get('intro') else ''
-        if meta.get('bare'):
-            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")}">\n' + intro + body + '\n'
-                    + '\n<script src="assets/js/config.js"></script>\n<script src="assets/js/main.js"></script>\n</body>\n</html>\n')
-        else:
-            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")} page-{meta["nav"]}">\n' + intro + header(meta['nav'])
-                    + '\n<main id="conteudo">\n' + body + '\n</main>\n'
-                    + (final_cta() if meta.get('cta', True) else '') + '\n' + footer(meta['nav']) + meta.get('extra_js', '') + '\n</body>\n</html>\n')
-        page = subst(page)
-        open(os.path.join(OUT, meta['file']), 'w', encoding='utf-8').write(page)
-        print('ok', meta['file'])
+    import pages as PG
+    # limpar o que o build anterior gerou
+    for d in ('maia', 'aveiro', 'en'):
+        shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
+    for f in glob.glob(os.path.join(OUT, '*.html')): os.remove(f)
+    n = 0
+    for lang in ('pt', 'en'):
+        for club in CLUBS:
+            for file, fn in PG.CLUB_PAGES.items():
+                c = Ctx(lang, club, out_for(lang, club, file))
+                write(c.out, render_club_page(c, fn)); n += 1
+        c = Ctx(lang, None, out_for(lang, None, 'index.html'))
+        write(c.out, PG.gate(c)); n += 1
+    for file, fn in PG.GLOBAL_PAGES.items():
+        c = Ctx('pt', None, file)
+        write(file, fn(c, head, config_js, js_tags)); n += 1
+    print('ok', n, 'páginas')
 
 if __name__ == '__main__':
-    build()
+    import build as _b
+    _b.build()

@@ -1,5 +1,5 @@
-/* EVOXFIT Fitness Health Club Maia — pedido de primeiro treino. Monta a mensagem e abre o WhatsApp (nada é guardado no site).
-   O dia e a hora vêm do widget de marcação (agendar.js), limitado ao horário da receção. */
+/* EVOXFIT — pedido de visita ou primeiro treino. Monta a mensagem e abre o WhatsApp do clube (nada é guardado no site).
+   O dia e a hora vêm do widget de marcação (agendar.js), limitado ao horário da receção do clube. */
 (function () {
   "use strict";
   var form = document.getElementById("treino-form");
@@ -8,22 +8,18 @@
   var prev = form.querySelector("[data-preview]"), toast = document.querySelector("[data-toast]");
 
   function en() { return window.EVOXLANG === "en"; }
-  function label(name) { var i = form.querySelector('input[name="' + name + '"]:checked'); return i ? i.nextElementSibling.textContent.trim() : ""; }
   function quando() { return window.EVOXBOOK && window.EVOXBOOK.text ? window.EVOXBOOK.text() : ""; }
-
+  function tipo() { var i = form.querySelector('input[name="tipo"]:checked'); return i ? i.value : "visita"; }
   function message() {
-    var nome = form.nome.value.trim(), tel = form.tel.value.trim(), obj = label("objetivo"), exp = label("exp");
+    var nome = form.nome.value.trim(), tel = form.tel.value.trim(), cid = en() ? C.cidadeEn : C.cidade, v = tipo() === "visita";
     var L = en()
-      ? { hi: "Hello, I would like to book my first workout at EVOXFIT Fitness Health Club Maia.", n: "Name", w: "When", g: "Goal", e: "Experience", p: "Phone" }
-      : { hi: "Olá! Gostaria de marcar o meu primeiro treino no EVOXFIT Fitness Health Club Maia.", n: "Nome", w: "Quando", g: "Objetivo", e: "Experiência", p: "Telemóvel" };
+      ? { hi: v ? "Hello, I would like to book a visit to EVOXFIT " + cid + "." : "Hello, I would like to book my first workout at EVOXFIT " + cid + ".", n: "Name", w: "When", p: "Phone" }
+      : { hi: v ? "Olá! Gostaria de marcar uma visita ao EVOXFIT " + cid + "." : "Olá! Gostaria de marcar o meu primeiro treino no EVOXFIT " + cid + ".", n: "Nome", w: "Quando", p: "Telemóvel" };
     var lines = [L.hi, L.n + ": " + (nome || "…"), L.w + ": " + (quando() || "…")];
-    if (obj) lines.push(L.g + ": " + obj);
-    if (exp) lines.push(L.e + ": " + exp);
     if (tel) lines.push(L.p + ": " + tel);
     return lines.join("\n");
   }
   function update() { prev.textContent = message(); }
-
   form.addEventListener("input", update);
   form.addEventListener("change", update);
   document.addEventListener("evox:lang", update);
@@ -35,7 +31,6 @@
     toast.textContent = t; toast.classList.add("show");
     clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove("show"); }, 3200);
   }
-
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!quando()) { say(en() ? "Please choose a day and a time." : "Escolha um dia e uma hora."); return; }

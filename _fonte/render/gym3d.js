@@ -81,7 +81,7 @@ function boot() {
     g.fillText("EVOXFIT", 900, 192); g.fillText("EVOXFIT", 900, 192);
     g.shadowBlur = 0; g.fillStyle = "#fff5cf"; g.fillText("EVOXFIT", 900, 192);
     g.font = font(110); g.fillStyle = "#8c7bff"; g.shadowColor = "#4b3bff"; g.shadowBlur = 48; g.textAlign = "left";
-    g.fillText("MAIA", 1500, 196);
+    g.fillText(((sec && sec.dataset.club) || "MAIA").toUpperCase(), 1500, 196);
     return tex(c);
   }
   function muralTex() {
@@ -467,8 +467,8 @@ function boot() {
   /* ---------- Câmara: percurso de longe até ao interior ---------- */
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const KEYS = [
-    { p: 0.00, pos: V(24, 34, 112), tgt: V(0, 3.5, -4), fov: 34, m: 1.0 },      // vista de longe
-    { p: 0.10, pos: V(12, 14, 72), tgt: V(0, 3.5, -2), fov: 38, m: 1.05 },
+    { p: 0.00, pos: V(24, 34, 112), tgt: V(0, 3.5, -4), fov: 34, m: 0.58 },      // vista de longe
+    { p: 0.10, pos: V(12, 14, 72), tgt: V(0, 3.5, -2), fov: 38, m: 0.7 },
     { p: 0.19, pos: V(3, 3.4, 33), tgt: V(0, 3.2, 0), fov: 42, m: 1.15 },       // parque
     { p: 0.28, pos: V(1, 2.3, 19), tgt: V(0, 2.8, -6), fov: 48, m: 1.05 },
     { p: 0.37, pos: V(0.3, 1.7, 9.5), tgt: V(0, 2.3, -14), fov: 54, m: 1 },     // porta
@@ -498,7 +498,7 @@ function boot() {
     camera.aspect = W0 / H0;
     const intro = 1 - smooth(clamp((p - 0.01) / (INTRO + 0.04)));
     const lift = 1 - intro;
-    if (portrait) camera.setViewOffset(W0, H0, 0, H0 * (-0.14 * lift - 0.3 * intro), W0, H0);
+    if (portrait) camera.setViewOffset(W0, H0, 0, H0 * (-0.07 * lift - 0.13 * intro), W0, H0);
     else camera.setViewOffset(W0, H0, -W0 * (0.2 * intro + 0.15 * lift), H0 * 0.04 * intro, W0, H0);
     camera.updateProjectionMatrix();
     const inside = ins;

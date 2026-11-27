@@ -1,178 +1,247 @@
 {
-  "nome": "EVOXFIT Maia",
-  "telefone_e164": "+351961382108",
-  "telefone": "961 382 108",
-  "whatsapp": "351961382108",
-  "instagram": "https://www.instagram.com/evoxfit.maia/",
-  "morada": "R. Eng. Frederico Ulrich 1636",
-  "codigo_postal": "4470-605 Maia",
-  "plus_code": "7978+WQ Maia",
-  "lat": 41.2648302,
-  "lng": -8.633035,
-  "google_ficha": "https://www.google.com/maps/place/Evox+Fit+Maia/@41.2648302,-8.633035,17z",
-  "google_rota": "https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035",
-  "google_mapa_embed": "https://maps.google.com/maps?q=41.2648302,-8.633035&z=17&output=embed",
-  "nota": "4,7",
-  "n_avaliacoes": 32,
-  "avaliacoes_data": "novembro de 2026",
-  "distribuicao": {
+ "marca": {
+  "nome": "EVOXFIT Fitness Health Club",
+  "wa_msg_pt": "Olá! Gostaria de obter mais informações sobre o EVOXFIT Fitness Health Club {cidade}.",
+  "wa_msg_en": "Hello! I would like to obtain more information about EVOXFIT Fitness Health Club {cidade}.",
+  "assinaturas": [
+   "Excellence Without Borders",
+   "We Got This"
+  ],
+  "portefolio_url": "https://uno-creative.framer.website/",
+  "base_url": ""
+ },
+ "clubes": {
+  "maia": {
+   "ordem": 2,
+   "nome": "EVOXFIT Maia",
+   "cidade": "Maia",
+   "cidade_en": "Maia",
+   "regiao_pt": "Maia, Grande Porto",
+   "regiao_en": "Maia, Greater Porto",
+   "telefone_e164": "+351961382108",
+   "telefone": "961 382 108",
+   "whatsapp": "351961382108",
+   "tel_exemplo": false,
+   "instagram": "https://www.instagram.com/evoxfit.maia/",
+   "instagram_handle": "@evoxfit.maia",
+   "morada": "R. Eng. Frederico Ulrich 1636",
+   "codigo_postal": "4470-605 Maia",
+   "plus_code": "7978+WQ Maia",
+   "lat": 41.2648302,
+   "lng": -8.633035,
+   "google_ficha": "https://www.google.com/maps/place/Evox+Fit+Maia/@41.2648302,-8.633035,17z",
+   "google_rota": "https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035",
+   "google_mapa_embed": "https://maps.google.com/maps?q=41.2648302,-8.633035&z=17&output=embed",
+   "nota": "4,7",
+   "n_avaliacoes": 32,
+   "avaliacoes_data": "novembro de 2026",
+   "distribuicao": {
     "5": 29,
     "4": 1,
     "3": 0,
     "2": 0,
     "1": 2
-  },
-  "portefolio_url": "https://uno-creative.framer.website/",
-  "rececao": {
-    "exemplo": true,
-    "nota_pt": "Horário de exemplo, a confirmar com o ginásio.",
-    "nota_en": "Sample hours, to be confirmed with the gym.",
+   },
+   "estacionamento": "sim",
+   "rececao": {
+    "exemplo": false,
     "dias": {
-      "1": [
-        [
-          "08:00",
-          "21:00"
-        ]
-      ],
-      "2": [
-        [
-          "08:00",
-          "21:00"
-        ]
-      ],
-      "3": [
-        [
-          "08:00",
-          "21:00"
-        ]
-      ],
-      "4": [
-        [
-          "08:00",
-          "21:00"
-        ]
-      ],
-      "5": [
-        [
-          "08:00",
-          "21:00"
-        ]
-      ],
-      "6": [
-        [
-          "09:00",
-          "13:00"
-        ]
-      ],
-      "0": []
+     "1": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "2": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "3": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "4": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "5": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "6": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ],
+     "0": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ]
     }
+   }
   },
-  "equipamento": {
+  "aveiro": {
+   "ordem": 1,
+   "nome": "EVOXFIT Aveiro",
+   "cidade": "Aveiro",
+   "cidade_en": "Aveiro",
+   "regiao_pt": "Aveiro",
+   "regiao_en": "Aveiro",
+   "telefone_e164": "+351961382108",
+   "telefone": "961 382 108",
+   "whatsapp": "351961382108",
+   "tel_exemplo": true,
+   "instagram": "",
+   "instagram_handle": "",
+   "morada": "",
+   "codigo_postal": "",
+   "plus_code": "",
+   "google_ficha": "https://www.google.com/maps/search/?api=1&query=Evox+Fit+Aveiro",
+   "google_rota": "https://www.google.com/maps/dir/?api=1&destination=Evox+Fit+Aveiro",
+   "google_mapa_embed": "",
+   "nota": "",
+   "n_avaliacoes": 0,
+   "avaliacoes_data": "",
+   "distribuicao": {},
+   "estacionamento": "confirmar",
+   "rececao": {
     "exemplo": true,
-    "grupos": [
-      {
-        "id": "guiadas",
-        "pt": "Máquinas guiadas",
-        "en": "Guided machines",
-        "itens": [
-          {
-            "pt": "Leg press 45°",
-            "en": "45° leg press",
-            "n": 2
-          },
-          {
-            "pt": "Extensão de pernas",
-            "en": "Leg extension",
-            "n": 2
-          },
-          {
-            "pt": "Curl femoral",
-            "en": "Leg curl",
-            "n": 2
-          },
-          {
-            "pt": "Voador (peck deck)",
-            "en": "Pec deck",
-            "n": 2
-          },
-          {
-            "pt": "Remada sentada",
-            "en": "Seated row",
-            "n": 2
-          },
-          {
-            "pt": "Puxada alta",
-            "en": "Lat pulldown",
-            "n": 2
-          }
-        ]
-      },
-      {
-        "id": "livre",
-        "pt": "Peso livre",
-        "en": "Free weights",
-        "itens": [
-          {
-            "pt": "Racks de agachamento",
-            "en": "Squat racks",
-            "n": 4
-          },
-          {
-            "pt": "Bancos de supino",
-            "en": "Bench press stations",
-            "n": 4
-          },
-          {
-            "pt": "Bancos reguláveis",
-            "en": "Adjustable benches",
-            "n": 6
-          },
-          {
-            "pt": "Conjuntos de halteres",
-            "en": "Dumbbell sets",
-            "n": 1
-          }
-        ]
-      },
-      {
-        "id": "cardio",
-        "pt": "Cardio",
-        "en": "Cardio",
-        "itens": [
-          {
-            "pt": "Passadeiras",
-            "en": "Treadmills",
-            "n": 6
-          },
-          {
-            "pt": "Bicicletas",
-            "en": "Bikes",
-            "n": 4
-          },
-          {
-            "pt": "Elípticas",
-            "en": "Cross trainers",
-            "n": 3
-          }
-        ]
-      },
-      {
-        "id": "funcional",
-        "pt": "Funcional",
-        "en": "Functional",
-        "itens": [
-          {
-            "pt": "Estação de cabos",
-            "en": "Cable station",
-            "n": 2
-          },
-          {
-            "pt": "Zona de treino funcional",
-            "en": "Functional training area",
-            "n": 1
-          }
-        ]
-      }
-    ]
+    "dias": {
+     "1": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "2": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "3": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "4": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "5": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "6": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ],
+     "0": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ]
+    }
+   }
   }
+ },
+ "zonas": [
+  {
+   "id": "entrada",
+   "pt": "Entrada e grafíti",
+   "en": "Entrance and graffiti"
+  },
+  {
+   "id": "maquinas",
+   "pt": "Máquinas",
+   "en": "Machines"
+  },
+  {
+   "id": "aulas",
+   "pt": "Sala de aulas",
+   "en": "Class room"
+  },
+  {
+   "id": "sauna",
+   "pt": "Sauna",
+   "en": "Sauna"
+  }
+ ],
+ "planos": [
+  {
+   "id": "entrada-diaria",
+   "pt": "Entrada diária",
+   "en": "Day pass",
+   "d_pt": "Um dia de treino, sem compromisso.",
+   "d_en": "One day of training, no commitment."
+  },
+  {
+   "id": "pack-semanal",
+   "pt": "Pack semanal",
+   "en": "Weekly pack",
+   "d_pt": "Uma semana de treino.",
+   "d_en": "A week of training."
+  },
+  {
+   "id": "mensal-sem-fidelizacao",
+   "pt": "Mensal sem fidelização",
+   "en": "Monthly, no commitment",
+   "d_pt": "Treine mês a mês, sem período de permanência.",
+   "d_en": "Train month to month, with no minimum stay."
+  },
+  {
+   "id": "mensal-com-fidelizacao",
+   "pt": "Mensal com fidelização",
+   "en": "Monthly with commitment",
+   "d_pt": "Mensalidade com período de fidelização (condições a confirmar).",
+   "d_en": "Monthly plan with a commitment period (terms to be confirmed)."
+  },
+  {
+   "id": "aulas-avulsas",
+   "pt": "Aulas avulsas",
+   "en": "Single classes",
+   "d_pt": "Aulas de grupo à unidade.",
+   "d_en": "Group classes, one at a time."
+  },
+  {
+   "id": "packs-pt",
+   "pt": "Packs de personal trainer",
+   "en": "Personal trainer packs",
+   "d_pt": "Treino acompanhado por um personal trainer.",
+   "d_en": "Training guided by a personal trainer."
+  },
+  {
+   "id": "familia-casal",
+   "pt": "Família ou casal",
+   "en": "Family or couple",
+   "d_pt": "Para treinar em conjunto.",
+   "d_en": "To train together."
+  },
+  {
+   "id": "empresas",
+   "pt": "Protocolos com empresas",
+   "en": "Company agreements",
+   "d_pt": "Condições para equipas e empresas.",
+   "d_en": "Terms for teams and companies."
+  }
+ ]
 }
