@@ -8,7 +8,7 @@ Tudo o que é exemplo tem a etiqueta visível «exemplo» no site.
 - Maia: morada (R. Eng. Frederico Ulrich 1636, 4470-605 Maia), telefone 961 382 108, Instagram, estacionamento exterior.
 - Maia: acesso 24 h; receção seg–sex 8h–21h, sáb e dom 10h–18h.
 - Google Maia: nota 4,7 com 32 avaliações (valor da v1, nov. 2026). **Confirmar no Google antes da reunião.**
-- As oito modalidades de plano, idade mínima 14 anos com autorização dos pais, zonas (entrada e grafíti, máquinas, sala de aulas, sauna), parcerias ProtaGo e Heasy.
+- As oito modalidades de plano, idade mínima 14 anos com autorização dos pais, zonas (entrada, máquinas, sala de aulas, sauna), parcerias ProtaGo e Heasy.
 - Entrada fora de horas por QR code, cartão ou pulseira; canais de contacto (WhatsApp, email, Google Sheets); relatório mensal.
 
 ## Exemplo (assinalado no site)

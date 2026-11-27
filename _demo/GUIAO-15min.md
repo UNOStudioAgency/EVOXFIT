@@ -6,7 +6,7 @@ Objetivo: provar que percebemos o Evox, que o site traz leads e que dá pouco tr
 |---|---|---|---|
 | 0–1 | Abertura | Página de entrada (`/`) | «Usámos o que respondeu no questionário: dois clubes, amarelo e preto, 24 horas, “We Got This”.» |
 | 1–2 | Escolha do clube | Cartões Maia e Aveiro; mudar PT/EN | «Cada clube tem o seu endereço e a sua página completa, em português e inglês. Aveiro já está aberto.» |
-| 2–5 | Filme | Maia: scroll da visita (noite, entrada e grafíti, máquinas, aulas, sauna). Mostrar «Menos movimento» | «Foi o que mais gostaram. Na fase 1 passa a filme real; a visita 360° fica para a fase 2.» |
+| 2–5 | Filme | Maia: scroll da visita (noite, entrada, máquinas, aulas, sauna). Mostrar «Menos movimento» | «Foi o que mais gostaram. Na fase 1 passa a filme real; a visita 360° fica para a fase 2.» |
 | 5–7 | Planos | `/maia/planos`; botão «Pedir preço no WhatsApp» | «As oito modalidades. Os preços estão por confirmar. O botão abre o WhatsApp com clube e plano já escritos.» |
 | 7–9 | Pré-inscrição | Preencher; tentar menor de idade (autorização dos pais); RGPD | «Sem pagamento. O pagamento online é a fase 2.» |
 | 9–10 | O que a receção recebe | Resultado: mensagem WhatsApp, email, linha na folha | «Chega por três vias, sem ninguém copiar nada.» (envio simulado) |
