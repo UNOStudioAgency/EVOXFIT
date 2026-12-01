@@ -1,0 +1,17 @@
+const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
+export const Arrow = (p) => <svg {...base} className="arr" {...p}><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
+export const Down = (p) => <svg {...base} {...p}><path d="M12 4v15M6 13l6 6 6-6" /></svg>;
+export const Up = (p) => <svg {...base} {...p}><path d="M7 17 17 7M8 7h9v9" /></svg>;
+export const Pin = (p) => <svg {...base} {...p}><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" /><circle cx="12" cy="10" r="2.6" /></svg>;
+export const Clock = (p) => <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
+export const Phone = (p) => <svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>;
+export const Wa = (p) => <svg {...base} {...p}><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21z" /><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.3-1.3 2 .9v1.4a1.8 1.8 0 0 1-2 1.8C10.4 16.5 7.5 13.6 7.3 10a1.8 1.8 0 0 1 1.8-2h1.4l.9 2L9 9.5z" /></svg>;
+export const Ig = (p) => <svg {...base} {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></svg>;
+export const Cal = (p) => <svg {...base} {...p}><rect x="3.5" y="5" width="17" height="15.5" rx="4" /><path d="M8 3v4M16 3v4M3.5 10h17" /></svg>;
+export const Dumbbell = (p) => <svg {...base} {...p}><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" /></svg>;
+export const Star = (p) => <svg {...base} {...p} fill="currentColor" strokeWidth="1"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.8 6.4 20l1.3-6.2L3 9.5l6.3-.7z" /></svg>;
+export const Menu = (p) => <svg {...base} {...p}><path d="M3 7h18M3 12h18M3 17h12" /></svg>;
+export const Close = (p) => <svg {...base} {...p}><path d="M5 5l14 14M19 5L5 19" /></svg>;
+export const User = (p) => <svg {...base} {...p} strokeWidth="1.4"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5" /></svg>;
+export const Swap = (p) => <svg {...base} {...p}><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" /></svg>;
+export const Edit = (p) => <svg {...base} {...p}><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" /></svg>;
