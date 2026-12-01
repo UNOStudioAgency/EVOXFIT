@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import LightRays from "../bits/LightRays/LightRays.jsx";
+import { lazy, Suspense } from "react";
+const LightRays = lazy(() => import("../bits/LightRays/LightRays.jsx"));
 import Magnet from "../bits/Magnet/Magnet.jsx";
 import SplitText from "../bits/SplitText/SplitText.jsx";
 import { TLink } from "../Nav.jsx";
@@ -14,7 +14,7 @@ export default function FinalCTA({ club }) {
   return (
     <section className="cta" aria-labelledby="cta-t">
       <div className="rays" aria-hidden="true">
-        <LightRays raysOrigin="top-center" raysColor="#ffd21f" raysSpeed={0.8} lightSpread={0.6} rayLength={2.4} followMouse mouseInfluence={0.12} glow={0.7} />
+        <Suspense fallback={null}><LightRays raysOrigin="top-center" raysColor="#ffd21f" raysSpeed={0.8} lightSpread={0.6} rayLength={2.4} followMouse mouseInfluence={0.12} glow={0.7} /></Suspense>
       </div>
       <div className="wrap cta-in">
         <p className="eyebrow">EVOXFIT {club.cidade}</p>

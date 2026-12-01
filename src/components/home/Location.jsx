@@ -21,7 +21,7 @@ export default function Location({ club }) {
             <li><Pin /><div><b>{tr({ pt: "Morada", en: "Address" })}</b>{club.morada ? <>{club.morada}<br />{club.cp}</> : tr({ pt: "A confirmar", en: "To be confirmed" })}</div></li>
             <li><Phone /><div><b>{tr({ pt: "Telefone", en: "Phone" })}</b><a href={`tel:${club.tel}`}>{club.telShow}</a></div></li>
             {club.ig && <li><Ig /><div><b>Instagram</b><a href={club.ig} target="_blank" rel="noopener noreferrer">{club.igHandle}</a></div></li>}
-            <li><Clock /><div><b>{tr({ pt: "Receção", en: "Reception" })}</b>{resumoRececao(club, lang)}<br /><span className={`live${aberta ? "" : " off"}`} style={{ marginTop: 8 }}><i />{aberta ? tr({ pt: "Receção aberta agora", en: "Reception open now" }) : tr({ pt: "Receção fechada · acesso 24 h autónomo", en: "Reception closed · 24 h self-service access" })}</span></div></li>
+            <li><Clock /><div><b>{tr({ pt: "Receção", en: "Reception" })}</b>{resumoRececao(club, lang)}<br /><span className={`live${aberta ? "" : " off"}`} style={{ marginTop: 8 }}><i />{aberta ? tr({ pt: "Receção aberta agora", en: "Reception open now" }) : tr({ pt: "Receção fechada · acesso autónomo 24 horas", en: "Reception closed · 24-hour self-service access" })}</span></div></li>
           </ul>
           <p className="small" style={{ color: "var(--muted)" }}>{tr(club.estacionamento)}</p>
           <div className="btn-row" style={{ marginTop: 22 }}>

@@ -33,7 +33,7 @@ export default function Zones({ club }) {
         <div className="zones-head wrap" style={{ padding: "0 var(--gut)", maxWidth: "none" }}>
           <div>
             <p className="eyebrow">{tr({ pt: "O clube", en: "The club" })}</p>
-            <h2 id="zonas-t" className="display h-lg">{tr({ pt: "Quatro zonas.", en: "Four zones." })} <span className="y">{tr({ pt: "Desliza.", en: "Keep going." })}</span></h2>
+            <h2 id="zonas-t" className="display h-lg">{tr({ pt: "Quatro zonas.", en: "Four zones." })} <span className="y">{tr({ pt: "Deslize.", en: "Keep going." })}</span></h2>
           </div>
           <p className="lead" style={{ maxWidth: 360 }}>{tr({ pt: "Continue a descer: o clube passa por si na horizontal.", en: "Keep scrolling: the club slides past you sideways." })}</p>
         </div>

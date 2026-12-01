@@ -36,7 +36,7 @@ export const CLUBS = {
     rececao: { 1: ["08:00", "21:00"], 2: ["08:00", "21:00"], 3: ["08:00", "21:00"], 4: ["08:00", "21:00"], 5: ["08:00", "21:00"], 6: ["10:00", "18:00"], 0: ["10:00", "18:00"] },
     rececaoExemplo: false,
     exemplo: false,
-    img: { fachada: "/img/ev-fachada.jpg", entrada: "/img/ev-entrada.jpg", hero: "/img/ev-hero.jpg", espaco: "/img/ev-espaco.jpg", equip: "/img/ev-equipamento.jpg", ambiente: "/img/ev-ambiente.jpg", treino: "/img/ev-treino.jpg", equipa: "/img/ev-equipa.jpg", exterior: "/img/ev-exterior.jpg" },
+    img: { fachada: "/img/ev-fachada.webp", entrada: "/img/ev-entrada.webp", hero: "/img/ev-hero.webp", espaco: "/img/ev-espaco.webp", equip: "/img/ev-equipamento.webp", ambiente: "/img/ev-ambiente.webp", treino: "/img/ev-treino.webp", equipa: "/img/ev-equipa.webp", exterior: "/img/ev-exterior.webp" },
   },
   aveiro: {
     id: "aveiro",
@@ -63,7 +63,7 @@ export const CLUBS = {
     rececao: { 1: ["08:00", "21:00"], 2: ["08:00", "21:00"], 3: ["08:00", "21:00"], 4: ["08:00", "21:00"], 5: ["08:00", "21:00"], 6: ["10:00", "18:00"], 0: ["10:00", "18:00"] },
     rececaoExemplo: true,
     exemplo: true,
-    img: { fachada: "/img/ev-fachada-aveiro.jpg", entrada: "/img/ev-entrada-aveiro.jpg", hero: "/img/ev-hero.jpg", espaco: "/img/ev-espaco.jpg", equip: "/img/ev-equipamento.jpg", ambiente: "/img/ev-ambiente.jpg", treino: "/img/ev-treino.jpg", equipa: "/img/ev-equipa.jpg", exterior: "/img/ev-exterior-aveiro.jpg" },
+    img: { fachada: "/img/ev-fachada-aveiro.webp", entrada: "/img/ev-entrada-aveiro.webp", hero: "/img/ev-hero.webp", espaco: "/img/ev-espaco.webp", equip: "/img/ev-equipamento.webp", ambiente: "/img/ev-ambiente.webp", treino: "/img/ev-treino.webp", equipa: "/img/ev-equipa.webp", exterior: "/img/ev-exterior-aveiro.webp" },
   },
 };
 
@@ -121,13 +121,13 @@ export const TEMAS = [
 ];
 
 export const FOTOS = [
-  { src: "/img/evox-01.jpg", alt: "Cartaz EVOXFIT: Stronger every workout" },
-  { src: "/img/evox-02.jpg", alt: "Sala de treino do EVOXFIT, vista de cima" },
-  { src: "/img/evox-03.jpg", alt: "Treino acompanhado por um personal trainer" },
-  { src: "/img/evox-04.jpg", alt: "Cartaz EVOXFIT: Tip of the day" },
-  { src: "/img/evox-05.jpg", alt: "Sócios do EVOXFIT a treinar em grupo" },
-  { src: "/img/evox-06.jpg", alt: "Cartaz EVOXFIT: Train hard" },
-  { src: "/img/evox-07.jpg", alt: "Personal trainer do EVOXFIT" },
+  { src: "/img/evox-01.webp", alt: "Cartaz EVOXFIT: Stronger every workout" },
+  { src: "/img/evox-02.webp", alt: "Sala de treino do EVOXFIT, vista de cima" },
+  { src: "/img/evox-03.webp", alt: "Treino acompanhado por um personal trainer" },
+  { src: "/img/evox-04.webp", alt: "Cartaz EVOXFIT: Tip of the day" },
+  { src: "/img/evox-05.webp", alt: "Sócios do EVOXFIT a treinar em grupo" },
+  { src: "/img/evox-06.webp", alt: "Cartaz EVOXFIT: Train hard" },
+  { src: "/img/evox-07.webp", alt: "Personal trainer do EVOXFIT" },
 ];
 
 /* Horário de aulas por defeito (EXEMPLO) — [dia (0 = domingo), hora, aula] */

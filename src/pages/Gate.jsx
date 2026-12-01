@@ -26,7 +26,7 @@ export default function Gate() {
     <main className="gate" ref={root}>
       <div className="gate-top">
         <p className="eyebrow">EVOXFIT Fitness Health Club</p>
-        <h1 className="display"><SplitText text={tr({ pt: "Escolha o seu clube", en: "Choose your club" })} tag="span" className="display" splitType="words" textAlign="center" delay={60} trigger="view" rootMargin="0px" threshold={0} /></h1>
+        <h1 className="display"><SplitText text={tr({ pt: "Escolha o seu clube.", en: "Choose your club." })} tag="span" className="display" splitType="words" textAlign="center" delay={60} trigger="view" rootMargin="0px" threshold={0} /></h1>
       </div>
       <div className="gate-panels">
         {CLUB_IDS.map((id) => {
@@ -36,7 +36,7 @@ export default function Gate() {
               <img src={c.img.fachada} alt="" />
               <div className="gate-info">
                 <div className="gate-meta">
-                  {c.exemplo ? <span className="tag">{tr({ pt: "Dados de exemplo", en: "Sample data" })}</span> : <span className="tag tag--ok">{tr({ pt: "Aberto 24 h", en: "Open 24 h" })}</span>}
+                  {c.exemplo ? <span className="tag">{tr({ pt: "Dados de exemplo", en: "Sample data" })}</span> : <span className="tag tag--ok">{tr({ pt: "Aberto 24 horas", en: "Open 24 hours" })}</span>}
                   <span>{tr(c.regiao)}</span>
                 </div>
                 <div className="gate-city display outline">{c.cidade}</div>

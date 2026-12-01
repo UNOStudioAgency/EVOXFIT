@@ -1,5 +1,6 @@
 import Hero3D from "./Hero3D.jsx";
-import Marquee from "./Marquee.jsx";
+import { lazy, Suspense } from "react";
+const Marquee = lazy(() => import("./Marquee.jsx"));
 import Manifesto from "./Manifesto.jsx";
 import Stats from "./Stats.jsx";
 import Zones from "./Zones.jsx";
@@ -14,7 +15,7 @@ export default function Home({ club }) {
   return (
     <main id="main" tabIndex={-1}>
       <Hero3D club={club} />
-      <Marquee />
+      <Suspense fallback={<div className="marq" />}><Marquee /></Suspense>
       <Manifesto />
       <Stats />
       <Zones club={club} />

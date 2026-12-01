@@ -6,7 +6,6 @@ import { SplitText } from "gsap/SplitText";
 import { TLink } from "../Nav.jsx";
 import { Arrow, Pin } from "../Icons.jsx";
 import { useLang } from "../../lib/i18n.jsx";
-import { mountGym3D } from "../../lib/gym3d.js";
 import { reduceMotion } from "../../lib/motion.js";
 import { onIntro } from "../../lib/intro.js";
 import { waLink } from "../../data/site.js";
@@ -34,8 +33,9 @@ export default function Hero3D({ club }) {
   const W = (1 - INTRO) / N;
 
   useEffect(() => {
-    const stop = mountGym3D(root.current, gl.current, { club: club.cidade });
-    return () => { if (stop) stop(); };
+    let stop, dead = false;
+    import("../../lib/gym3d.js").then((m) => { if (!dead) stop = m.mountGym3D(root.current, gl.current, { club: club.cidade }); });
+    return () => { dead = true; if (stop) stop(); };
   }, [club.cidade]);
 
   useGSAP(() => {
@@ -55,7 +55,7 @@ export default function Hero3D({ club }) {
       if (prev === -1) hide(intro); else if (prev >= 0) hide(caps[prev]);
       if (i === -1) show(intro); else show(caps[i]);
       dots.forEach((d, k) => d.classList.toggle("on", k === i));
-      const s = i < 0 ? { core: club.cidade, l: "EVOXFIT · 24 H" } : { core: steps[i].core, l: tr(steps[i].l) };
+      const s = i < 0 ? { core: club.cidade, l: "EVOXFIT · 24H" } : { core: steps[i].core, l: tr(steps[i].l) };
       gsap.timeline().to([core, label], { autoAlpha: 0, y: -14, duration: 0.2 }).add(() => { core.textContent = s.core; label.textContent = s.l; core.classList.toggle("long", s.core.length > 3); }).fromTo([core, label], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.05 });
     };
     const upd = (self) => { if (!entered.current) return; const p = self.progress; apply(p < INTRO ? -1 : Math.min(N - 1, Math.floor((p - INTRO) / W))); };
@@ -137,7 +137,7 @@ export default function Hero3D({ club }) {
 
         <div className="hero3d-hud" aria-hidden="true">
           <div className="hud-core">{club.cidade}</div>
-          <div className="hud-label">EVOXFIT · 24 H</div>
+          <div className="hud-label">EVOXFIT · 24H</div>
           <div className="hud-steps">{steps.map((_, i) => <i key={i} />)}</div>
         </div>
         <p className="hero3d-hint" aria-hidden="true"><span>{tr({ pt: "Deslize", en: "Scroll" })}</span><i /></p>

@@ -111,7 +111,7 @@ export default function Header({ clubId }) {
           )}
           {!club && <LangSwitch />}
           {club && (
-            <button className="menu-btn cursor-target" type="button" onClick={toggle} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
+            <button className="menu-btn cursor-target" type="button" onClick={toggle} aria-label={open ? tr({ pt: "Fechar menu", en: "Close menu" }) : tr({ pt: "Abrir menu", en: "Open menu" })} aria-expanded={open}>
               {open ? <Close /> : <Menu />}
             </button>
           )}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { introState, startIntro } from "../lib/intro.js";
+import { useLang } from "../lib/i18n.jsx";
 
 /* Abertura "24 H": um relógio sobe de 00 a 24 entre duas fitas de aviso, o logótipo bate no ecrã
    e seis persianas abrem como a porta do ginásio, revelando a visita 3D. Uma vez por sessão; pode saltar-se. */
@@ -8,6 +9,7 @@ const UNITS = [...Array(10).keys(), ...Array(10).keys(), 0, 1, 2, 3, 4];
 const TAPE = Array.from({ length: 14 }, (_, i) => i);
 
 export default function Preloader({ onDone }) {
+  const { tr } = useLang();
   const root = useRef(null);
   const tl = useRef(null);
   const [skip] = useState(() => introState.v === "go");
@@ -85,7 +87,7 @@ export default function Preloader({ onDone }) {
 
   if (skip || gone) return null;
   return (
-    <div className="pre" ref={root} role="status" aria-label="A carregar">
+    <div className="pre" ref={root} role="status" aria-label={tr({ pt: "A carregar", en: "Loading" })}>
       <div className="pre-slats" aria-hidden="true">{TAPE.slice(0, 6).map((i) => <i key={i} style={{ transformOrigin: i % 2 ? "top" : "bottom" }} />)}</div>
       {["a", "b"].map((k) => (
         <div className={`pre-tape pre-tape--${k}`} key={k} aria-hidden="true">
@@ -98,11 +100,11 @@ export default function Preloader({ onDone }) {
           <span className="reel reel--u"><span className="reel-in">{UNITS.map((n, i) => <b key={i}>{n}</b>)}</span></span>
           <span className="pre-h">H</span>
         </div>
-        <img className="pre-logo" src="/img/logo-evoxfit.png" alt="EVOXFIT" width="320" height="192" />
-        <p className="pre-slogan">Open 24 hours · We got this</p>
+        <img className="pre-logo" src="/img/logo-evoxfit.webp" alt="EVOXFIT" width="320" height="192" />
+        <p className="pre-slogan">{tr({ pt: "Aberto 24 horas", en: "Open 24 hours" })} · We got this</p>
       </div>
       <div className="pre-flash" aria-hidden="true" />
-      <div className="pre-top"><span>EVOXFIT Fitness Health Club</span><button type="button" className="pre-skip" onClick={saltar}>Saltar · Esc</button></div>
+      <div className="pre-top"><span>EVOXFIT Fitness Health Club</span><button type="button" className="pre-skip" onClick={saltar}>{tr({ pt: "Saltar", en: "Skip" })} · Esc</button></div>
       <div className="pre-bot"><span>Maia · Aveiro</span><span>Excellence Without Borders</span></div>
     </div>
   );

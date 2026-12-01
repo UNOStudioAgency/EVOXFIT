@@ -43,7 +43,7 @@ export default function PreEnrol({ club }) {
         <div className="wrap split" style={{ alignItems: "start" }}>
           <ol className="side-steps rv">
             <li><div><h3>{tr({ pt: "Dados", en: "Details" })}</h3><p>{tr({ pt: "Nome, telemóvel e plano de interesse.", en: "Name, phone and the plan you're interested in." })}</p></div></li>
-            <li><div><h3>{tr({ pt: "Confirmação", en: "Confirmation" })}</h3><p>{tr({ pt: "Revê a mensagem antes de a enviar.", en: "Review the message before sending it." })}</p></div></li>
+            <li><div><h3>{tr({ pt: "Confirmação", en: "Confirmation" })}</h3><p>{tr({ pt: "Reveja a mensagem antes de a enviar.", en: "Review the message before sending it." })}</p></div></li>
             <li><div><h3>{tr({ pt: "Contacto", en: "Contact" })}</h3><p>{tr({ pt: "A receção responde e trata dos valores consigo.", en: "Reception replies and takes care of prices with you." })}</p></div></li>
           </ol>
           {!done ? (

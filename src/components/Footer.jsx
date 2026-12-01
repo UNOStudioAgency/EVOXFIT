@@ -50,7 +50,7 @@ export default function Footer({ clubId }) {
           <div>
             <h4>{tr({ pt: "Mais", en: "More" })}</h4>
             <ul>
-              <li className="soon">{tr({ pt: "Trabalha connosco · em breve", en: "Careers · soon" })}</li>
+              <li className="soon">{tr({ pt: "Trabalhe connosco · em breve", en: "Careers · soon" })}</li>
               <li className="soon">{tr({ pt: "Dicas e artigos · em breve", en: "Tips and articles · soon" })}</li>
               <li><TLink to={`${base}/area-da-equipa`} label={tr({ pt: "Equipa", en: "Team" })}>{tr({ pt: "Área da equipa (demo)", en: "Team area (demo)" })}</TLink></li>
             </ul>

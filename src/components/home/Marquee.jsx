@@ -5,7 +5,7 @@ export default function Marquee() {
   return (
     <div className="marq" aria-hidden="true">
       <ScrollVelocity
-        texts={["WE GOT THIS ✕ 24H ✕ EXCELLENCE WITHOUT BORDERS ✕ ", "TRANSFORMAR VIDAS ✕ STRONGER EVERY WORKOUT ✕ "]}
+        texts={["WE GOT THIS ✕ 24H ✕ EXCELLENCE WITHOUT BORDERS ✕ ", "STRONGER EVERY WORKOUT ✕ TRAIN HARD ✕ WE GOT THIS ✕ "]}
         velocity={60}
         className="marq-txt"
         numCopies={4}

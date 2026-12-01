@@ -20,7 +20,7 @@ export default function PageHero({ club, crumb, title, accent, lead, img, childr
     <section className="phero" ref={root}>
       <div className="phero-bg" aria-hidden="true"><img src={img} alt="" width="1920" height="1080" fetchPriority="high" /></div>
       <div className="wrap phero-in">
-        <nav className="crumb" aria-label="Breadcrumb">
+        <nav className="crumb" aria-label={tr({ pt: "Navegação", en: "Breadcrumb" })}>
           <TLink to={`/${club.id}`} label={club.cidade}>{tr({ pt: "Início", en: "Home" })}</TLink><span>/</span><span>{tr(crumb)}</span>
         </nav>
         <h1 className="display" aria-label={tr(title) + " " + tr(accent)}>
