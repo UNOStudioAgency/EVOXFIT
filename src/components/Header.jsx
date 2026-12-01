@@ -4,6 +4,8 @@ import StaggeredMenu from "./bits/StaggeredMenu/StaggeredMenu.jsx";
 import { TLink, useGo } from "./Nav.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { useLenis } from "../lib/smooth.jsx";
+import { gsap } from "gsap";
+import { introState, onIntro } from "../lib/intro.js";
 import { CLUBS } from "../data/site.js";
 import { Menu, Close, Swap } from "./Icons.jsx";
 
@@ -53,6 +55,14 @@ export default function Header({ clubId }) {
   }, [lenis, open]);
 
   useEffect(() => { setHide(false); }, [loc.pathname]);
+
+  // o cabeçalho desce do topo quando a abertura termina
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const kids = document.querySelectorAll(".hdr > *");
+    if (introState.v === "wait") gsap.set(kids, { autoAlpha: 0, y: -70 });
+    return onIntro(() => gsap.fromTo(kids, { autoAlpha: 0, y: -70 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, delay: 0.9 }));
+  }, []); // eslint-disable-line
 
   const toggle = () => wrap.current?.querySelector(".sm-toggle")?.click();
   useEffect(() => {

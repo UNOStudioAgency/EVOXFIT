@@ -7,6 +7,7 @@ import { Arrow } from "../components/Icons.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { CLUBS, CLUB_IDS, resumoRececao } from "../data/site.js";
 import { reduceMotion } from "../lib/motion.js";
+import { onIntro } from "../lib/intro.js";
 
 /* Entrada: escolha do clube */
 export default function Gate() {
@@ -14,8 +15,12 @@ export default function Gate() {
   const root = useRef(null);
   useGSAP(() => {
     if (reduceMotion()) return;
-    gsap.from(".gate-panel", { clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "power4.out", stagger: 0.18, delay: 0.2 });
-    gsap.from(".gate-info > *", { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, delay: 0.9, ease: "power3.out" });
+    gsap.set(".gate-panel", { clipPath: "inset(100% 0 0 0)" });
+    gsap.set(".gate-info > *", { y: 40, opacity: 0 });
+    return onIntro(() => {
+      gsap.to(".gate-panel", { clipPath: "inset(0% 0 0 0)", duration: 1.2, ease: "power4.out", stagger: 0.18, delay: 0.5 });
+      gsap.to(".gate-info > *", { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, delay: 1.2, ease: "power3.out" });
+    });
   }, { scope: root });
   return (
     <main className="gate" ref={root}>

@@ -2,6 +2,7 @@
    Agora é uma função que se monta num elemento do React: mountGym3D(secao, janela, { club }) devolve uma função que a desmonta.
    A câmara acompanha diretamente o deslize da página (scroll livre). Os passos são os elementos .vs-step dentro da secção. */
 import * as THREE from "three";
+import { onIntro } from "./intro.js";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -481,8 +482,13 @@ function boot() {
   const tgtCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => k.tgt), false, "catmullrom", 0.4);
   const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), tmpV = new THREE.Vector3();
   let W0 = 1, H0 = 1, bobPh = 0, bobAmp = 0;
+  /* Travelling de abertura: a câmara começa alta e afastada, com as luzes quase apagadas, e desce até à posição inicial. */
+  let dK = calm ? 0 : 1, dT0 = 0;
+  const DOLLY_MS = 3400;
+  const offIntro = onIntro(() => { if (!calm) dT0 = performance.now(); });
 
   function place(p, t) {
+    if (dT0) { const u = clamp((t - dT0) / DOLLY_MS); dK = Math.pow(1 - u, 3); if (u >= 1) { dT0 = 0; dK = 0; } }
     let i = 0; while (i < cuePs.length - 2 && p > cuePs[i + 1]) i++;
     const a = cuePs[i], b = cuePs[i + 1], tl = clamp((p - a) / (b - a)), s = lerp(tl, smooth(tl), 0.25), u = (i + s) / (KEYS.length - 1);
     posCurve.getPoint(u, camPos); tgtCurve.getPoint(u, camTgt);
@@ -493,6 +499,7 @@ function boot() {
     const sw = calm ? 0 : t / 1000, ins = smooth(clamp((6 - camPos.z) / 6));
     camPos.x += Math.sin(sw * 0.4) * 0.12; camPos.y += Math.sin(sw * 0.55) * 0.07 + Math.sin(bobPh) * 0.045 * ins * bobAmp * (calm ? 0 : 1); camPos.x += Math.cos(bobPh * 0.5) * 0.03 * ins * bobAmp * (calm ? 0 : 1);
     const o = smooth(clamp((17 - camPos.z) / 8)); doors[0].position.x = -1.15 - o * 1.95; doors[1].position.x = 1.15 + o * 1.95;
+    if (dK > 0) { camPos.x -= 20 * dK; camPos.y += 15 * dK; camPos.z += 44 * dK; camera.fov = Math.min(84, camera.fov + 16 * dK); }
     camera.position.copy(camPos); camera.lookAt(camTgt);
     camera.aspect = W0 / H0;
     const intro = 1 - smooth(clamp((p - 0.01) / (INTRO + 0.04)));
@@ -502,7 +509,7 @@ function boot() {
     camera.updateProjectionMatrix();
     const inside = ins;
     const start = smooth(clamp(p / 0.19));
-    renderer.toneMappingExposure = lerp(lerp(1.35, 1.05, start), 1.22, inside);
+    renderer.toneMappingExposure = lerp(lerp(1.35, 1.05, start), 1.22, inside) * (1 - 0.86 * dK);
     scene.fog.density = lerp(0.0055, 0.0034, inside);
   }
 
@@ -572,7 +579,7 @@ function boot() {
   const io = null;
   window.__gym = { jump(p) { ovr = clamp(p); cur = ovr; frame(performance.now()); return p; }, free() { ovr = null; }, get p() { return cur; }, get pr() { return pr; } };
   return () => {
-    cancelAnimationFrame(raf); running = false;
+    cancelAnimationFrame(raf); running = false; offIntro();
     try { ro.disconnect(); obs.disconnect(); } catch (e) {}
     try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {}
     if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
