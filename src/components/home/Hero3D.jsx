@@ -10,7 +10,7 @@ import { reduceMotion } from "../../lib/motion.js";
 import { onIntro } from "../../lib/intro.js";
 import { waLink } from "../../data/site.js";
 
-const INTRO = 0.1;
+const INTRO = 0.2;
 
 export default function Hero3D({ club }) {
   const { lang, tr } = useLang();
@@ -99,11 +99,19 @@ export default function Hero3D({ club }) {
 
   const base = `/${club.id}`;
   return (
-    <section ref={root} className="hero3d" data-vs data-intro={INTRO} data-club={club.cidade} style={{ height: `calc(100svh * ${N + 1.7})` }} aria-label={`${club.nome}`}>
+    <section ref={root} className="hero3d" data-vs data-intro={INTRO} data-club={club.cidade} style={{ height: `calc(100svh * ${N + 2.6})` }} aria-label={`${club.nome}`}>
       <div className="hero3d-stick">
         <img className="hero3d-poster" src={club.img.hero} alt="" width="1920" height="1080" fetchPriority="high" />
         <div className="hero3d-gl" data-gl ref={gl} aria-hidden="true" />
         <div className="hero3d-shade" />
+        <div className="sat" aria-hidden="true">
+          <div className="sat-frame"><i /><i /><i /><i /><b /></div>
+          <div className="sat-info">
+            <span>{club.nome}</span>
+            {club.lat != null && <span>{Math.abs(club.lat).toFixed(4)}° N · {Math.abs(club.lng).toFixed(4)}° W</span>}
+            <span className="sat-alt">{tr({ pt: "Altitude", en: "Altitude" })} · </span>
+          </div>
+        </div>
         <span className="hero3d-tag"><i />{tr({ pt: "Visita virtual · ilustração", en: "Virtual tour · illustration" })}</span>
 
         <div className="hero3d-intro">

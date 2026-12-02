@@ -466,16 +466,19 @@ function boot() {
 
   /* ---------- Câmara: percurso de longe até ao interior ---------- */
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  /* Percurso: vista de satélite (a pique, de muito alto) → mergulho em espiral sobre o edifício → parque → porta → interior.
+     r = rolagem da câmara (rad): dá a sensação de mergulho a rodar. */
   const KEYS = [
-    { p: 0.00, pos: V(24, 34, 112), tgt: V(0, 3.5, -4), fov: 34, m: 0.58 },      // vista de longe
-    { p: 0.10, pos: V(12, 14, 72), tgt: V(0, 3.5, -2), fov: 38, m: 0.7 },
-    { p: 0.19, pos: V(3, 3.4, 33), tgt: V(0, 3.2, 0), fov: 42, m: 1.15 },       // parque
-    { p: 0.28, pos: V(1, 2.3, 19), tgt: V(0, 2.8, -6), fov: 48, m: 1.05 },
-    { p: 0.37, pos: V(0.3, 1.7, 9.5), tgt: V(0, 2.3, -14), fov: 54, m: 1 },     // porta
-    { p: 0.45, pos: V(0, 1.75, 1.5), tgt: V(0, 2.2, -20), fov: 58, m: 1 },      // soleira
-    { p: 0.55, pos: V(0, 2.6, -9), tgt: V(0, 2.1, -36), fov: 62, m: 1 },        // sala principal
-    { p: 0.73, pos: V(-9.6, 1.7, -17), tgt: V(-11.3, 1.25, -33), fov: 58, m: 1 }, // máquinas
-    { p: 0.92, pos: V(5.4, 1.7, -19.5), tgt: V(8.8, 1.55, -34), fov: 52, m: 1 },  // equipa
+    { p: 0.00, pos: V(-6, 270, 40), tgt: V(0, 0, -8), fov: 30, m: 0.6, r: 0 },       // satélite
+    { p: 0.09, pos: V(-4, 246, 42), tgt: V(0, 0, -7), fov: 30, m: 0.6, r: 0.02 },    // pausa na vista de satélite
+    { p: 0.19, pos: V(26, 58, 70), tgt: V(0, 2, -8), fov: 38, m: 0.8, r: 0.22 },     // mergulho: o clube visto de cima
+    { p: 0.28, pos: V(4, 4.2, 38), tgt: V(0, 3.2, 0), fov: 44, m: 1.1, r: 0.05 },    // parque
+    { p: 0.33, pos: V(1, 2.3, 19), tgt: V(0, 2.8, -6), fov: 50, m: 1.05, r: 0 },
+    { p: 0.37, pos: V(0.3, 1.7, 9.5), tgt: V(0, 2.3, -14), fov: 54, m: 1, r: 0 },    // porta
+    { p: 0.45, pos: V(0, 1.75, 1.5), tgt: V(0, 2.2, -20), fov: 58, m: 1, r: 0 },     // soleira
+    { p: 0.55, pos: V(0, 2.6, -9), tgt: V(0, 2.1, -36), fov: 62, m: 1, r: 0 },       // sala principal
+    { p: 0.73, pos: V(-9.6, 1.7, -17), tgt: V(-11.3, 1.25, -33), fov: 58, m: 1, r: 0 }, // máquinas
+    { p: 0.92, pos: V(5.4, 1.7, -19.5), tgt: V(8.8, 1.55, -34), fov: 52, m: 1, r: 0 },  // equipa
   ];
   const cuePs = KEYS.map((k) => k.p);
   const posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => k.pos), false, "catmullrom", 0.4);
@@ -487,6 +490,20 @@ function boot() {
   const DOLLY_MS = 3400;
   const offIntro = onIntro(() => { if (!calm) dT0 = performance.now(); });
 
+  /* Grelha de levantamento sobre o chão (só visível na vista de satélite) */
+  const grid = (() => {
+    const c = cv(512, 512), g = c.getContext("2d");
+    g.strokeStyle = "rgba(255,210,31,.9)"; g.lineWidth = 3; g.strokeRect(0, 0, 512, 512);
+    g.strokeStyle = "rgba(255,210,31,.35)"; g.lineWidth = 1;
+    for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 512); g.moveTo(0, i * 64); g.lineTo(512, i * 64); g.stroke(); }
+    const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 12);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(480, 480), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.06; scene.add(m); return m;
+  })();
+  const satSun = new THREE.DirectionalLight(0xc4d4ff, 0); satSun.position.set(40, 220, 90); scene.add(satSun);
+  const hudLast = {};
+  const hudSet = (k, v) => { if (hudLast[k] !== v) { hudLast[k] = v; sec.style.setProperty(k, v); } };
+
   function place(p, t) {
     if (dT0) { const u = clamp((t - dT0) / DOLLY_MS); dK = Math.pow(1 - u, 3); if (u >= 1) { dT0 = 0; dK = 0; } }
     let i = 0; while (i < cuePs.length - 2 && p > cuePs[i + 1]) i++;
@@ -495,22 +512,32 @@ function boot() {
     const portrait = W0 / H0 < 0.9, f = lerp(KEYS[i].m, KEYS[i + 1].m, s);
     if (portrait && f !== 1) { tmpV.copy(camPos).sub(camTgt); camPos.copy(camTgt).addScaledVector(tmpV, f); }
     const fov = lerp(KEYS[i].fov, KEYS[i + 1].fov, s) * (portrait ? 1.32 : 1);
-    camera.fov = Math.min(fov, 80);
+    const thr = Math.exp(-Math.pow((camPos.z - 2) / 6, 2));
+    camera.fov = Math.min(fov + 7 * thr, 82);
     const sw = calm ? 0 : t / 1000, ins = smooth(clamp((6 - camPos.z) / 6));
     camPos.x += Math.sin(sw * 0.4) * 0.12; camPos.y += Math.sin(sw * 0.55) * 0.07 + Math.sin(bobPh) * 0.045 * ins * bobAmp * (calm ? 0 : 1); camPos.x += Math.cos(bobPh * 0.5) * 0.03 * ins * bobAmp * (calm ? 0 : 1);
     const o = smooth(clamp((17 - camPos.z) / 8)); doors[0].position.x = -1.15 - o * 1.95; doors[1].position.x = 1.15 + o * 1.95;
-    if (dK > 0) { camPos.x -= 20 * dK; camPos.y += 15 * dK; camPos.z += 44 * dK; camera.fov = Math.min(84, camera.fov + 16 * dK); }
+    if (dK > 0) { camPos.y += 120 * dK; camera.fov = Math.min(84, camera.fov + 6 * dK); }
+    const roll = lerp(KEYS[i].r || 0, KEYS[i + 1].r || 0, s);
+    camera.up.set(Math.sin(roll), Math.cos(roll), 0);
     camera.position.copy(camPos); camera.lookAt(camTgt);
     camera.aspect = W0 / H0;
-    const intro = 1 - smooth(clamp((p - 0.01) / (INTRO + 0.04)));
+    const intro = 1 - smooth(clamp((p - 0.01) / 0.14));
     const lift = 1 - intro;
     if (portrait) camera.setViewOffset(W0, H0, 0, H0 * (-0.07 * lift - 0.13 * intro), W0, H0);
     else camera.setViewOffset(W0, H0, -W0 * (0.2 * intro + 0.15 * lift), H0 * 0.04 * intro, W0, H0);
     camera.updateProjectionMatrix();
     const inside = ins;
     const start = smooth(clamp(p / 0.19));
-    renderer.toneMappingExposure = lerp(lerp(1.35, 1.05, start), 1.22, inside) * (1 - 0.86 * dK);
-    scene.fog.density = lerp(0.0055, 0.0034, inside);
+    renderer.toneMappingExposure = (lerp(lerp(1.55, 1.05, start), 1.22, inside) + 0.28 * thr) * (1 - 0.86 * dK);
+    scene.fog.density = lerp(lerp(0.0013, 0.0055, start), 0.0034, inside);
+    // vista de satélite: grelha no chão e HUD (variáveis CSS lidas por .sat)
+    const satK = 1 - smooth(clamp((p - 0.07) / 0.14));
+    grid.material.opacity = 0.5 * satK; satSun.intensity = 2.6 * satK; grid.visible = satK > 0.01;
+    const cx = portrait ? 0.5 : 0.5 + 0.2 * intro, cy = portrait ? 0.46 : 0.5 - 0.08 * intro;
+    const alt = Math.round(lerp(1200, 0, Math.pow(smooth(clamp(p / 0.37)), 0.8)));
+    hudSet("--sat", satK.toFixed(3)); hudSet("--zoom", (1 - smooth(clamp(p / 0.17))).toFixed(3));
+    hudSet("--cx", cx.toFixed(3)); hudSet("--cy", cy.toFixed(3)); hudSet("--alt", alt); hudSet("--roll", roll.toFixed(3));
   }
 
   /* ---------- Ciclo ---------- */
@@ -520,7 +547,7 @@ function boot() {
   const total = () => Math.max(1, sec.offsetHeight - window.innerHeight);
   const scrollP = () => clamp(-sec.getBoundingClientRect().top / total());
   const ANCH = (() => {
-    const w = (1 - INTRO) / N, a = [[0, 0], [INTRO * 0.55, 0]];
+    const w = (1 - INTRO) / N, a = [[0, 0], [INTRO * 0.15, 0]];
     for (let i = 1; i <= N; i++) { const c = INTRO + (i - 0.5) * w; a.push([c - w * 0.2, STOPS[i]], [c + w * 0.2, STOPS[i]]); }
     a.push([1, STOPS[N]]);
     return a;

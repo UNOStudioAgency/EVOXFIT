@@ -458,31 +458,16 @@ html.calm .rv{opacity:1!important;transform:none!important}
 @media(max-width:620px){.ed-row{grid-template-columns:1fr 1fr 44px}}
 
 
-/* ---------- abertura 24 H ---------- */
-.pre{position:fixed;inset:0;z-index:400;overflow:hidden;display:grid;place-items:center;color:var(--txt)}
-.pre-slats{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,1fr)}
-.pre-slats i{display:block;background:var(--bg);box-shadow:0 0 0 1px var(--bg);will-change:transform}
-.pre-tape{position:absolute;left:-8%;width:116%;height:clamp(46px,7.4vw,96px);display:flex;align-items:center;overflow:hidden;background:var(--y);color:var(--ink);z-index:2;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.pre-tape--a{top:15%}.pre-tape--b{bottom:15%}
-.pre-tape-in{display:flex;flex:none;gap:.5em;white-space:nowrap;font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(26px,4.4vw,58px);line-height:1;animation:preMq 14s linear infinite}
-.pre-tape--b .pre-tape-in{animation-direction:reverse}
-.pre-tape-in span{display:inline-flex;align-items:center;gap:.5em}
-.pre-tape-in em{font-style:normal;font-size:.7em}
-@keyframes preMq{to{transform:translateX(-50%)}}
-.pre-in{position:relative;z-index:3;display:grid;place-items:center;width:100%;height:100%}
-.pre-clock{display:flex;align-items:flex-end;justify-content:center;font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(150px,36vw,470px);line-height:1;color:var(--txt);text-shadow:0 0 90px rgba(255,210,31,.22);grid-area:1/1}
-.reel{display:block;height:.84em;width:.58em;overflow:hidden;text-align:center}
-.reel-in{display:flex;flex-direction:column;will-change:transform}
-.reel b{display:block;height:.84em;line-height:.84em;font-weight:inherit}
-.pre-h{color:var(--y);font-size:.36em;line-height:.84;margin-left:.14em;align-self:flex-end}
-.pre-logo{grid-area:1/1;width:min(60vw,360px);height:auto;z-index:4;filter:drop-shadow(0 0 60px rgba(255,210,31,.45))}
-.pre-slogan{grid-area:1/1;align-self:center;margin-top:clamp(240px,24vw,340px);font:500 clamp(11px,1.3vw,15px)/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--y)}
-.pre-flash{position:absolute;inset:0;background:var(--y);opacity:0;z-index:4;pointer-events:none}
-.pre-top,.pre-bot{position:absolute;left:var(--gut);right:var(--gut);z-index:6;display:flex;justify-content:space-between;gap:16px;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.pre-top{top:clamp(18px,3vh,32px)}.pre-bot{bottom:clamp(18px,3vh,32px)}
-.pre-skip{pointer-events:auto;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--txt);font:inherit;letter-spacing:.16em;transition:background .25s,color .25s,border-color .25s}
-.pre-skip:hover{background:var(--y);color:var(--ink);border-color:var(--y)}
-
+/* ---------- abertura (logótipo + contagem) ---------- */
+.pre{position:fixed;inset:0;z-index:400;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.pre-in{display:grid;gap:18px;justify-items:center;text-align:center;padding:0 24px}
+.pre-logo{width:min(46vw,200px);filter:drop-shadow(0 0 40px rgba(255,210,31,.25))}
+.pre-count{font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(90px,20vw,260px);line-height:.85;color:var(--y);font-variant-numeric:tabular-nums}
+.pre-count small{font-size:.28em;color:var(--txt);margin-left:.1em}
+.pre-bar{width:min(70vw,420px);height:6px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:6px}
+.pre-bar i{display:block;height:100%;width:100%;background:var(--hazard);background-size:40px 40px;transform-origin:left;transform:scaleX(0)}
+.pre-line{font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.pre-curtain{position:absolute;inset:0;background:var(--y);transform:translateY(101%)}
 /* ---------- entrada do hero ---------- */
 .hero3d-intro h1 .hl{display:inline-block;overflow:hidden;padding:.05em .12em .1em 0;margin:-.05em -.12em -.1em 0}
 .hero3d-intro h1 .hl-in{display:inline-block;will-change:transform}
@@ -491,3 +476,17 @@ html.calm .rv{opacity:1!important;transform:none!important}
 .pre-skip{white-space:nowrap}
 .pre-top span,.pre-bot span{max-width:46%}
 @media(max-width:700px){.pre-top span:first-child{font-size:10px;letter-spacing:.12em}}
+
+/* ---------- vista de satélite (início do scroll) ---------- */
+.sat{position:absolute;inset:0;pointer-events:none;opacity:var(--sat,1);z-index:1}
+.sat-frame{position:absolute;left:calc(var(--cx,.5) * 100%);top:calc(var(--cy,.5) * 100%);width:calc(26vmin + 36vmin * var(--zoom,1));aspect-ratio:1;transform:translate(-50%,-50%) rotate(calc(var(--roll,0) * 1rad))}
+.sat-frame i{position:absolute;width:clamp(20px,3.4vmin,38px);aspect-ratio:1;border:0 solid var(--y)}
+.sat-frame i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px}
+.sat-frame i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0}
+.sat-frame i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px}
+.sat-frame i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0}
+.sat-frame b{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);background:linear-gradient(var(--y),var(--y)) center/2px 100% no-repeat,linear-gradient(var(--y),var(--y)) center/100% 2px no-repeat;opacity:.9}
+.sat-info{position:absolute;left:var(--gut);top:calc(var(--hdr) + 58px);display:grid;gap:6px;font:500 11px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--txt);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.sat-info span:first-child{color:var(--y)}
+.sat-alt::after{counter-reset:alt var(--alt,1200);content:counter(alt) " m";font-variant-numeric:tabular-nums}
+@media(max-width:860px){.sat-info{top:calc(var(--hdr) + 54px)}}
