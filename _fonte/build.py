@@ -17,6 +17,7 @@ S = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 NAV = [
     ("inicio", "maia.html", "Início", "Home"),
     ("ginasio", "o-ginasio.html", "O ginásio", "The gym"),
+    ("aulas", "aulas.html", "Aulas", "Classes"),
     ("maquinas", "maquinas.html", "Máquinas", "Equipment"),
     ("equipa", "equipa.html", "Equipa", "Team"),
     ("treino", "primeiro-treino.html", "Primeiro treino", "First workout"),
@@ -193,7 +194,7 @@ def head(m):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(m['title'])}</title>
 <meta name="description" content="{esc(m['desc'])}">
-<meta name="theme-color" content="#1f1f23">
+<meta name="theme-color" content="#08080a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(m['title'])}">
 <meta property="og:description" content="{esc(m['desc'])}">
@@ -203,6 +204,8 @@ def head(m):
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-anim")</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v4.css">
+<link rel="stylesheet" href="assets/js/fx.css">
 {ld}
 </head>'''
 
@@ -248,7 +251,7 @@ def header(active):
     </div>
   </div>
 </header>
-<div class="mobile-menu" id="menu-movel" role="dialog" aria-label="Menu" data-en-aria="Menu">
+<div class="mobile-menu" id="menu-movel" data-lenis-prevent role="dialog" aria-label="Menu" data-en-aria="Menu">
   <div class="sheet-menu">
     <div class="top">
       {BRAND}
@@ -287,49 +290,67 @@ def watermark():
     ext = ' target="_blank" rel="noopener"' if S.get('portefolio_url') else ''
     return f'<a class="uno-wm" href="{url}"{ext} aria-label="Website por UNO Studio" data-en-aria="Website by UNO Studio" title="Website por UNO Studio"><span>UNO</span><i></i></a>'
 
+BGV = '''<div class="bgv" aria-hidden="true">
+  <video class="bgv-video" muted loop playsinline autoplay preload="auto" poster="assets/video/evox-hero-poster.jpg" tabindex="-1">
+    <source src="assets/video/evox-hero-720.mp4" type="video/mp4" media="(max-width:760px)">
+    <source src="assets/video/evox-hero.webm" type="video/webm">
+    <source src="assets/video/evox-hero.mp4" type="video/mp4">
+  </video>
+  <div class="bgv-shade"></div><div class="bgv-dim"></div>
+</div>
+'''
+
+def darken_sheets(html):
+    """v4: todas as folhas simples passam a escuras (paleta preto + amarelo)."""
+    def fix(m):
+        toks = m.group(1).split()
+        if 'sheet' in toks and not any(t in ('sheet--dark','sheet--2','sheet--y') for t in toks):
+            toks.append('sheet--dark')
+        return 'class="' + ' '.join(toks) + '"'
+    return re.sub(r'class="([^"]*)"', fix, html)
+
+
 def footer(active):
     PORT_URL = S.get('portefolio_url') or '#uno'
     PORT_EXT = ' target="_blank" rel="noopener"' if S.get('portefolio_url') else ''
     pages = '\n'.join(f'<li><a href="{href}" data-en="{en}">{pt}</a></li>' for key, href, pt, en in NAV)
     dock = '' if active == 'treino' else (f'<div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:{S["telefone_e164"]}" aria-label="Ligar" data-en-aria="Call">{ICON["phone"]}</a>'
                                            f'<a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span>{ICON["arrow"]}</a></div>')
-    return f'''<footer class="site-footer">
+    return f'''<footer class="site-footer foot2">
+  <div class="hazard-bar hazard-bar--full" aria-hidden="true"></div>
+  <div class="foot-giant" aria-hidden="true">WE GOT THIS · WE GOT THIS · WE GOT THIS</div>
   <div class="wrap">
-    <div class="footer-top">
+    <div class="foot-row">
       <div class="foot-brand">
         {BRAND}
-        <p data-en="WE GOT THIS">WE GOT THIS</p>
         <p class="small">{S['morada']}, {S['codigo_postal']}</p>
       </div>
-      <div><h3 data-en="Pages">Páginas</h3><ul>{pages}</ul></div>
-      <div><h3 data-en="Contact">Contactos</h3><ul>
+      <ul class="foot-links">{pages}</ul>
+      <ul class="foot-links foot-links--c">
         <li><a href="tel:{S['telefone_e164']}" data-en="Call {S['telefone']}">Ligar {S['telefone']}</a></li>
         <li><a href="https://wa.me/{S['whatsapp']}?text={WA_MSG_PT.replace(' ', '%20')}" data-wa="{esc(WA_MSG_PT)}" data-wa-en="{esc(WA_MSG_EN)}" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="{S['instagram']}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="{S['google_ficha']}" target="_blank" rel="noopener" data-en="Google reviews">Avaliações no Google</a></li>
-        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
-      </ul></div>
-      <div><h3 data-en="Find us">Onde estamos</h3><ul>
         <li><a href="{S['google_rota']}" target="_blank" rel="noopener" data-en="Get directions">Como chegar</a></li>
-        <li><a href="contactos.html" data-en="Opening hours">Horários</a></li>
-      </ul></div>
+        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
+      </ul>
     </div>
-    <div class="uno-band" id="uno">
-      <span class="uno-big" aria-hidden="true">UNO.</span>
-      <div><p class="uno-by"><span data-en="Website created by">Website criado pela</span> <b>UNO Studio</b></p><p class="small" data-en="Digital marketing studio. Strategy, content, image and websites.">Estúdio de marketing digital. Estratégia, conteúdo, imagem e websites.</p></div>
-      <a class="btn btn--y btn--sm" href="{PORT_URL}"{PORT_EXT} data-en="See our portfolio">Ver o nosso portefólio</a>
-    </div>
-    <div class="footer-bottom">
+    <div class="foot-bottom2">
       <span>© <span data-year>2026</span> EVOXFIT Fitness Health Club Maia · <span data-en="3D scenes are illustrative; photos and posters belong to EVOXFIT.">Cenas 3D ilustrativas; fotografias e cartazes são da EVOXFIT.</span></span>
-      {portfolio_link()}
     </div>
+    <a class="uno-bw" id="uno" href="{PORT_URL}"{PORT_EXT} aria-label="UNO Studio, ver o nosso portefólio" data-en-aria="UNO Studio, see our portfolio">
+      <span class="uno-bw-k" data-en="Website created by">Website criado pela</span>
+      <span class="uno-bw-big" aria-hidden="true">UNO STUDIO</span>
+      <span class="uno-bw-t" data-en="Digital marketing studio · Strategy, content, image and websites">Estúdio de marketing digital · Estratégia, conteúdo, imagem e websites</span>
+      <span class="uno-bw-go"><span data-en="See our portfolio">Ver o nosso portefólio</span>{ICON['up']}</span>
+    </a>
   </div>
 </footer>
 {dock}
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/anim.js" defer></script>
-<script src="assets/js/agendar.js" defer></script>'''
+<script src="assets/js/agendar.js" defer></script>
+<script src="assets/js/fx.js" defer></script>'''
 
 # ---------------------------------------------------------------- galerias (fotografias reais)
 def _imgs():
@@ -392,7 +413,7 @@ def write_config_js():
     cfg = {"nome": S['nome'], "wa": S['whatsapp'], "tel": S['telefone_e164'], "telDisplay": S['telefone'],
            "rota": S['google_rota'], "ig": S['instagram'], "rececao": REC['dias'], "rececaoExemplo": bool(REC.get('exemplo')),
            "rececaoNota": {"pt": REC.get('nota_pt', ''), "en": REC.get('nota_en', '')},
-           "equip": [{"id": g["id"], "n": sum(x["n"] for x in g["itens"])} for g in EQ["grupos"]], "nota": rating_num(), "avaliacoes": S["n_avaliacoes"]}
+           "equip": [{"id": g["id"], "n": sum(x["n"] for x in g["itens"])} for g in EQ["grupos"]], "nota": rating_num(), "avaliacoes": S["n_avaliacoes"], "aulas": S.get("aulas", {})}
     with open(os.path.join(OUT, 'assets', 'js', 'config.js'), 'w', encoding='utf-8') as f:
         f.write('/* Gerado por _fonte/build.py a partir de _fonte/site.json — não editar à mão */\nwindow.EVOX = ' + json.dumps(cfg, ensure_ascii=False) + ';\n')
 
@@ -406,13 +427,14 @@ def build():
         body = body.replace('{{GALERIA}}', gal).replace('{{FOTOS}}', fotos)
         intro = UNO if meta.get('intro') else ''
         if meta.get('bare'):
-            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")}">\n' + intro + body + '\n'
+            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")}">\n' + BGV + intro + body + '\n'
                     + '\n<script src="assets/js/config.js"></script>\n<script src="assets/js/main.js"></script>\n</body>\n</html>\n')
         else:
-            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")} page-{meta["nav"]}">\n' + intro + header(meta['nav'])
+            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")} page-{meta["nav"]}">\n' + BGV + intro + header(meta['nav'])
                     + '\n<main id="conteudo">\n' + body + '\n</main>\n'
                     + (final_cta() if meta.get('cta', True) else '') + '\n' + footer(meta['nav']) + meta.get('extra_js', '') + '\n</body>\n</html>\n')
         page = subst(page)
+        page = darken_sheets(page)
         open(os.path.join(OUT, meta['file']), 'w', encoding='utf-8').write(page)
         print('ok', meta['file'])
 

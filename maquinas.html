@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Máquinas e equipamento | EVOXFIT Fitness Health Club Maia</title>
 <meta name="description" content="Que máquinas tem o EVOXFIT Fitness Health Club Maia e quantas: máquinas guiadas, peso livre, cardio e treino funcional.">
-<meta name="theme-color" content="#1f1f23">
+<meta name="theme-color" content="#08080a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Máquinas e equipamento | EVOXFIT Fitness Health Club Maia">
 <meta property="og:description" content="Que máquinas tem o EVOXFIT Fitness Health Club Maia e quantas: máquinas guiadas, peso livre, cardio e treino funcional.">
@@ -15,9 +15,19 @@
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-anim")</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v4.css">
+<link rel="stylesheet" href="assets/js/fx.css">
 
 </head>
 <body class="page-inner page-maquinas">
+<div class="bgv" aria-hidden="true">
+  <video class="bgv-video" muted loop playsinline autoplay preload="auto" poster="assets/video/evox-hero-poster.jpg" tabindex="-1">
+    <source src="assets/video/evox-hero-720.mp4" type="video/mp4" media="(max-width:760px)">
+    <source src="assets/video/evox-hero.webm" type="video/webm">
+    <source src="assets/video/evox-hero.mp4" type="video/mp4">
+  </video>
+  <div class="bgv-shade"></div><div class="bgv-dim"></div>
+</div>
 <a class="skip" href="#conteudo" data-en="Skip to content">Saltar para o conteúdo</a>
 <header class="hdr">
   <div class="hdr-pill">
@@ -25,6 +35,7 @@
     <nav class="hdr-nav" aria-label="Principal" data-en-aria="Main">
 <a href="maia.html" data-en="Home">Início</a>
 <a href="o-ginasio.html" data-en="The gym">O ginásio</a>
+<a href="aulas.html" data-en="Classes">Aulas</a>
 <a href="maquinas.html" aria-current="page" data-en="Equipment">Máquinas</a>
 <a href="equipa.html" data-en="Team">Equipa</a>
 <a href="primeiro-treino.html" data-en="First workout">Primeiro treino</a>
@@ -37,7 +48,7 @@
     </div>
   </div>
 </header>
-<div class="mobile-menu" id="menu-movel" role="dialog" aria-label="Menu" data-en-aria="Menu">
+<div class="mobile-menu" id="menu-movel" data-lenis-prevent role="dialog" aria-label="Menu" data-en-aria="Menu">
   <div class="sheet-menu">
     <div class="top">
       <a class="brand" href="maia.html" aria-label="EVOXFIT Fitness Health Club Maia, página inicial" data-en-aria="EVOXFIT Fitness Health Club Maia, home"><img src="assets/img/logo-evoxfit-128.png" width="40" height="40" alt=""><span class="sub">MAIA</span></a>
@@ -46,6 +57,7 @@
     <nav aria-label="Menu" data-en-aria="Menu">
 <a href="maia.html"><span data-en="Home">Início</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="o-ginasio.html"><span data-en="The gym">O ginásio</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+<a href="aulas.html"><span data-en="Classes">Aulas</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="maquinas.html" aria-current="page"><span data-en="Equipment">Máquinas</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="equipa.html"><span data-en="Team">Equipa</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="primeiro-treino.html"><span data-en="First workout">Primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -78,7 +90,7 @@
   </div>
 </section>
 
-<section class="sheet" aria-labelledby="zonas-titulo">
+<section class="sheet sheet--dark" aria-labelledby="zonas-titulo">
   <div class="wrap">
     <p class="eyebrow" data-en="By zone">Por zona</p>
     <h2 id="zonas-titulo" class="sr-only" data-en="Equipment by zone">Equipamento por zona</h2>
@@ -99,41 +111,39 @@
     </div>
   </div>
 </section>
-<footer class="site-footer">
+<footer class="site-footer foot2">
+  <div class="hazard-bar hazard-bar--full" aria-hidden="true"></div>
+  <div class="foot-giant" aria-hidden="true">WE GOT THIS · WE GOT THIS · WE GOT THIS</div>
   <div class="wrap">
-    <div class="footer-top">
+    <div class="foot-row">
       <div class="foot-brand">
         <a class="brand" href="maia.html" aria-label="EVOXFIT Fitness Health Club Maia, página inicial" data-en-aria="EVOXFIT Fitness Health Club Maia, home"><img src="assets/img/logo-evoxfit-128.png" width="40" height="40" alt=""><span class="sub">MAIA</span></a>
-        <p data-en="WE GOT THIS">WE GOT THIS</p>
         <p class="small">R. Eng. Frederico Ulrich 1636, 4470-605 Maia</p>
       </div>
-      <div><h3 data-en="Pages">Páginas</h3><ul><li><a href="maia.html" data-en="Home">Início</a></li>
+      <ul class="foot-links"><li><a href="maia.html" data-en="Home">Início</a></li>
 <li><a href="o-ginasio.html" data-en="The gym">O ginásio</a></li>
+<li><a href="aulas.html" data-en="Classes">Aulas</a></li>
 <li><a href="maquinas.html" data-en="Equipment">Máquinas</a></li>
 <li><a href="equipa.html" data-en="Team">Equipa</a></li>
 <li><a href="primeiro-treino.html" data-en="First workout">Primeiro treino</a></li>
-<li><a href="contactos.html" data-en="Contact">Contactos</a></li></ul></div>
-      <div><h3 data-en="Contact">Contactos</h3><ul>
+<li><a href="contactos.html" data-en="Contact">Contactos</a></li></ul>
+      <ul class="foot-links foot-links--c">
         <li><a href="tel:+351961382108" data-en="Call 961 382 108">Ligar 961 382 108</a></li>
         <li><a href="https://wa.me/351961382108?text=Olá!%20Gostaria%20de%20obter%20mais%20informações%20sobre%20o%20EVOXFIT%20Fitness%20Health%20Club%20Maia." data-wa="Olá! Gostaria de obter mais informações sobre o EVOXFIT Fitness Health Club Maia." data-wa-en="Hello! I would like to obtain more information about EVOXFIT Fitness Health Club Maia." target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://www.instagram.com/evoxfit.maia/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.google.com/maps/place/Evox+Fit+Maia/@41.2648302,-8.633035,17z" target="_blank" rel="noopener" data-en="Google reviews">Avaliações no Google</a></li>
-        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
-      </ul></div>
-      <div><h3 data-en="Find us">Onde estamos</h3><ul>
         <li><a href="https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035" target="_blank" rel="noopener" data-en="Get directions">Como chegar</a></li>
-        <li><a href="contactos.html" data-en="Opening hours">Horários</a></li>
-      </ul></div>
+        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
+      </ul>
     </div>
-    <div class="uno-band" id="uno">
-      <span class="uno-big" aria-hidden="true">UNO.</span>
-      <div><p class="uno-by"><span data-en="Website created by">Website criado pela</span> <b>UNO Studio</b></p><p class="small" data-en="Digital marketing studio. Strategy, content, image and websites.">Estúdio de marketing digital. Estratégia, conteúdo, imagem e websites.</p></div>
-      <a class="btn btn--y btn--sm" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" data-en="See our portfolio">Ver o nosso portefólio</a>
-    </div>
-    <div class="footer-bottom">
+    <div class="foot-bottom2">
       <span>© <span data-year>2026</span> EVOXFIT Fitness Health Club Maia · <span data-en="3D scenes are illustrative; photos and posters belong to EVOXFIT.">Cenas 3D ilustrativas; fotografias e cartazes são da EVOXFIT.</span></span>
-      <a class="uno-link" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" data-en="UNO Studio portfolio">Portefólio UNO Studio</a>
     </div>
+    <a class="uno-bw" id="uno" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" aria-label="UNO Studio, ver o nosso portefólio" data-en-aria="UNO Studio, see our portfolio">
+      <span class="uno-bw-k" data-en="Website created by">Website criado pela</span>
+      <span class="uno-bw-big" aria-hidden="true">UNO STUDIO</span>
+      <span class="uno-bw-t" data-en="Digital marketing studio · Strategy, content, image and websites">Estúdio de marketing digital · Estratégia, conteúdo, imagem e websites</span>
+      <span class="uno-bw-go"><span data-en="See our portfolio">Ver o nosso portefólio</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+    </a>
   </div>
 </footer>
 <div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:+351961382108" aria-label="Ligar" data-en-aria="Call"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
@@ -141,5 +151,6 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/anim.js" defer></script>
 <script src="assets/js/agendar.js" defer></script>
+<script src="assets/js/fx.js" defer></script>
 </body>
 </html>

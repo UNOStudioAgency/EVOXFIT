@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EVOXFIT Fitness Health Club | Ginásio 24 horas na Maia</title>
 <meta name="description" content="Ginásio aberto 24 horas, todos os dias, na Maia. Equipamento de qualidade, espaço amplo e estacionamento junto à entrada. Marque o seu primeiro treino nas horas da receção.">
-<meta name="theme-color" content="#1f1f23">
+<meta name="theme-color" content="#08080a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="EVOXFIT Fitness Health Club | Ginásio 24 horas na Maia">
 <meta property="og:description" content="Ginásio aberto 24 horas, todos os dias, na Maia. Equipamento de qualidade, espaço amplo e estacionamento junto à entrada. Marque o seu primeiro treino nas horas da receção.">
@@ -15,9 +15,19 @@
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-anim")</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v4.css">
+<link rel="stylesheet" href="assets/js/fx.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ExerciseGym", "name": "EVOXFIT Fitness Health Club Maia", "telephone": "+351961382108", "sameAs": ["https://www.instagram.com/evoxfit.maia/", "https://www.google.com/maps/place/Evox+Fit+Maia/@41.2648302,-8.633035,17z"], "address": {"@type": "PostalAddress", "streetAddress": "R. Eng. Frederico Ulrich 1636", "postalCode": "4470-605", "addressLocality": "Maia", "addressCountry": "PT"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.2648302, "longitude": -8.633035}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}]}</script>
 </head>
 <body class="page-home page-inicio">
+<div class="bgv" aria-hidden="true">
+  <video class="bgv-video" muted loop playsinline autoplay preload="auto" poster="assets/video/evox-hero-poster.jpg" tabindex="-1">
+    <source src="assets/video/evox-hero-720.mp4" type="video/mp4" media="(max-width:760px)">
+    <source src="assets/video/evox-hero.webm" type="video/webm">
+    <source src="assets/video/evox-hero.mp4" type="video/mp4">
+  </video>
+  <div class="bgv-shade"></div><div class="bgv-dim"></div>
+</div>
 <a class="skip" href="#conteudo" data-en="Skip to content">Saltar para o conteúdo</a>
 <header class="hdr">
   <div class="hdr-pill">
@@ -25,6 +35,7 @@
     <nav class="hdr-nav" aria-label="Principal" data-en-aria="Main">
 <a href="maia.html" aria-current="page" data-en="Home">Início</a>
 <a href="o-ginasio.html" data-en="The gym">O ginásio</a>
+<a href="aulas.html" data-en="Classes">Aulas</a>
 <a href="maquinas.html" data-en="Equipment">Máquinas</a>
 <a href="equipa.html" data-en="Team">Equipa</a>
 <a href="primeiro-treino.html" data-en="First workout">Primeiro treino</a>
@@ -37,7 +48,7 @@
     </div>
   </div>
 </header>
-<div class="mobile-menu" id="menu-movel" role="dialog" aria-label="Menu" data-en-aria="Menu">
+<div class="mobile-menu" id="menu-movel" data-lenis-prevent role="dialog" aria-label="Menu" data-en-aria="Menu">
   <div class="sheet-menu">
     <div class="top">
       <a class="brand" href="maia.html" aria-label="EVOXFIT Fitness Health Club Maia, página inicial" data-en-aria="EVOXFIT Fitness Health Club Maia, home"><img src="assets/img/logo-evoxfit-128.png" width="40" height="40" alt=""><span class="sub">MAIA</span></a>
@@ -46,6 +57,7 @@
     <nav aria-label="Menu" data-en-aria="Menu">
 <a href="maia.html" aria-current="page"><span data-en="Home">Início</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="o-ginasio.html"><span data-en="The gym">O ginásio</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+<a href="aulas.html"><span data-en="Classes">Aulas</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="maquinas.html"><span data-en="Equipment">Máquinas</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="equipa.html"><span data-en="Team">Equipa</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
 <a href="primeiro-treino.html"><span data-en="First workout">Primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -59,93 +71,64 @@
   </div>
 </div>
 <main id="conteudo">
-<section class="disc" data-disc data-vs data-intro="0.1" aria-label="EVOXFIT Fitness Health Club Maia" data-en-aria="EVOXFIT Fitness Health Club Maia">
-  <div class="disc-stick">
-   <div class="disc-card">
-    <div class="disc-grid">
-      <div class="disc-text">
-        <div class="disc-intro" data-core="Maia" data-core-l="EVOXFIT · 24 h" data-core-l-en="EVOXFIT · 24 h">
-          <p class="eyebrow" data-en="Fitness Health Club · Maia">Fitness Health Club · Maia</p>
-          <h1 data-en="WE GOT <span class='y'>THIS.</span>">WE GOT <span class="y">THIS.</span></h1>
-          <div class="disc-actions">
-            <a class="btn btn--y btn--big" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-            <button class="btn btn--line btn--big" type="button" data-disc-go="1"><span data-en="Discover">Descobrir</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
-          </div>
-        </div>
-        <ol class="disc-caps">
-        <li class="disc-cap vs-step" data-core="24H" data-core-l="acesso diário" data-core-l-en="daily access">
-          <span class="num">01 / 05</span>
-          <h2 data-en="Open 24 hours. <span class='y'>Every day.</span>">Aberto 24 horas. <span class="y">Todos os dias.</span></h2>
-          <p data-en="Access at any hour, seven days a week.">Acesso a qualquer hora, sete dias por semana.</p>
-        </li>
-        <li class="disc-cap vs-step" data-core="43" data-core-l="máquinas" data-core-l-en="machines">
-          <span class="num">02 / 05</span>
-          <h2 data-en="Equipment <span class='y'>for every goal.</span>">Equipamento <span class="y">para cada objetivo.</span></h2>
-          <p data-en="Guided, free weights, cardio and functional.">Guiadas, peso livre, cardio e funcional.</p>
-          <ul class="disc-legend"><li class="lg lg--guiadas"><i></i><span data-en="Guided machines">Máquinas guiadas</span><b>12</b></li><li class="lg lg--livre"><i></i><span data-en="Free weights">Peso livre</span><b>15</b></li><li class="lg lg--cardio"><i></i><span data-en="Cardio">Cardio</span><b>13</b></li><li class="lg lg--funcional"><i></i><span data-en="Functional">Funcional</span><b>3</b></li></ul>
-        </li>
-        <li class="disc-cap vs-step" data-core="08–21" data-core-l="receção" data-core-l-en="reception">
-          <span class="num">03 / 05</span>
-          <h2 data-en="Reception with <span class='y'>set hours.</span>">Receção com <span class="y">horário definido.</span></h2>
-          <p data-en="The first workout is booked within this period.">O primeiro treino marca-se neste período.</p>
-          <p class="disc-meta"><span data-en="Mon–Fri 08:00–21:00 · Sat 09:00–13:00">Seg–Sex 08:00–21:00 · Sáb 09:00–13:00</span></p>
-        </li>
-        <li class="disc-cap vs-step" data-core="4,7" data-core-l="no Google" data-core-l-en="on Google">
-          <span class="num">04 / 05</span>
-          <h2 data-en="Rated by <span class='y'>those who train.</span>">Avaliado por <span class="y">quem treina.</span></h2>
-          <p data-en="Average member rating on Google.">Nota média dos sócios no Google.</p>
-        </li>
-        <li class="disc-cap vs-step" data-core="1.º" data-core-l="primeiro treino" data-core-l-en="first workout">
-          <span class="num">05 / 05</span>
-          <h2 data-en="Book your <span class='y'>first workout.</span>">Marque o seu <span class="y">primeiro treino.</span></h2>
-          <p data-en="Choose the day and time. We confirm by message.">Escolha o dia e a hora. Confirmamos por mensagem.</p>
-          <div class="disc-more"><a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035" target="_blank" rel="noopener"><span data-en="Get directions">Como chegar</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/></svg></a></div>
-        </li>
-        </ol>
-      </div>
-
-      <div class="disc-viz">
-        <div class="disc-frame">
-          <img class="disc-poster" src="assets/img/ev-fachada.jpg" alt="Fachada do EVOXFIT Maia, em ilustração" data-en-alt="EVOXFIT Maia façade, illustrated" width="1920" height="1080">
-          <div class="disc-gl" data-gl aria-hidden="true"></div>
-          <span class="disc-tag"><i></i><span data-en="Virtual tour · illustration">Visita virtual · ilustração</span></span>
-          <div class="disc-hud">
-            <svg class="hud-g" viewBox="-60 -60 120 120" aria-hidden="true">
-              <g class="ring rA"><circle class="trk" r="50"/><circle class="arc arcA" r="50" pathLength="100" transform="rotate(-90)"/><circle class="arc arcR" r="50" pathLength="24" transform="rotate(-90)"/></g>
-              <g class="ring rB"><circle class="trk" r="39"/><circle class="arc arcB b0" r="39" pathLength="100" transform="rotate(-90)"/><circle class="arc arcB b1" r="39" pathLength="100" transform="rotate(-90)"/><circle class="arc arcB b2" r="39" pathLength="100" transform="rotate(-90)"/><circle class="arc arcB b3" r="39" pathLength="100" transform="rotate(-90)"/></g>
-              <g class="ring rC"><circle class="trk" r="28"/><circle class="arc arcC" r="28" pathLength="100" transform="rotate(-90)"/></g>
-            </svg>
-            <div class="disc-core" aria-live="polite"><b>Maia</b><span>EVOXFIT · 24 h</span></div>
-          </div>
-        </div>
-      </div>
+<section class="vhero" data-vhero aria-label="EVOXFIT Fitness Health Club Maia" data-en-aria="EVOXFIT Fitness Health Club Maia">
+  <span class="vhero-tag"><i></i><span data-en="Virtual tour · illustration">Visita virtual · ilustração</span></span>
+  <div class="vhero-in wrap">
+    <p class="eyebrow" data-en="Fitness Health Club · Maia">Fitness Health Club · Maia</p>
+    <h1 aria-label="WE GOT THIS."><span class="ln" aria-hidden="true"><span>WE GOT</span></span><span class="ln y" aria-hidden="true"><span>THIS.</span></span></h1>
+    <span class="hazard-bar" aria-hidden="true"></span>
+    <div class="vhero-actions">
+      <a class="btn btn--y btn--big" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--line btn--big" href="#pontos"><span data-en="Discover">Descobrir</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
     </div>
-
-    <p class="disc-hint" aria-hidden="true"><span data-en="Scroll">Deslize</span><i></i></p>
-    <nav class="disc-tabs" aria-label="Secções" data-en-aria="Sections">
-      <button type="button" data-disc-go="1" data-en="24 h">24 h</button>
-      <button type="button" data-disc-go="2" data-en="Equipment">Equipamento</button>
-      <button type="button" data-disc-go="3" data-en="Reception">Receção</button>
-      <button type="button" data-disc-go="4" data-en="Reviews">Avaliações</button>
-      <button type="button" data-disc-go="5" data-en="Workout">Treino</button>
-    </nav>
-   </div>
-   <a class="disc-peek" href="#essencial" data-disc-skip aria-label="Saltar a animação e ir para o resto do site" data-en-aria="Skip the animation and go to the rest of the site">
-     <span class="pk-k" data-en="The rest of the site">O resto do site</span>
-     <span class="pk-t" data-en="Location, hours, equipment and reviews">Localização, horário, equipamento e avaliações</span>
-     <span class="pk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
-   </a>
   </div>
+  <p class="vhero-hint" aria-hidden="true"><span data-en="Scroll">Deslize</span><i></i></p>
 </section>
 
-<section class="sheet sheet--2 sheet--tight" id="essencial" aria-label="Informação essencial" data-en-aria="Key information">
+<div class="after-hero">
+<div class="marq" aria-hidden="true">
+  <div class="marq-row" data-marq="rev" data-speed="70"><div class="marq-in"><div class="marq-unit"><span>WE GOT THIS</span><em>✕</em><span>24H</span><em>✕</em><span>EXCELLENCE WITHOUT BORDERS</span><em>✕</em></div></div></div>
+  <div class="marq-row marq-row--b" data-marq="fwd" data-speed="60"><div class="marq-in"><div class="marq-unit"><span>STRONGER EVERY WORKOUT</span><em>✕</em><span>TRAIN HARD</span><em>✕</em><span>WE GOT THIS</span><em>✕</em></div></div></div>
+</div>
+
+<section class="sheet sheet--tight pts sheet--dark" id="pontos" aria-labelledby="pts-titulo">
   <div class="wrap">
-    <div class="facts">
-      <a class="fact rv" href="https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/></svg></span><div><b data-en="Location">Localização</b><span data-en="Maia, Greater Porto">Maia, Grande Porto</span><small>R. Eng. Frederico Ulrich 1636</small></div></a>
-      <a class="fact rv" style="--d:.06s" href="contactos.html#horario"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-en="Hours">Horário</b><span data-en="Open 24 hours">Aberto 24 horas</span><small data-rec-today>Receção</small></div></a>
-      <a class="fact rv" style="--d:.12s" href="maquinas.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><div><b data-en="Equipment">Equipamento</b><span data-en="Machines and free weights">Máquinas e peso livre</span><small data-en="See the full list">Ver lista completa</small></div></a>
-      <a class="fact rv" style="--d:.18s" href="#avaliacoes"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z"/></svg></span><div><b data-en="Google rating">Nota no Google</b><span data-en="4,7 out of 5">4,7 em 5</span><small data-en="32 reviews">32 avaliações</small></div></a>
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="The club in five points">O clube em cinco pontos</p>
+        <h2 id="pts-titulo" class="rv" data-en="All you need <span class='y'>to know.</span>">Tudo o que precisa <span class="y">de saber.</span></h2>
+      </div>
+      <p class="lead rv" data-en="Hours, equipment, reception, reviews and how to start.">Horário, equipamento, receção, avaliações e como começar.</p>
     </div>
+    <ol class="pts-grid">
+      <li class="pt">
+        <span class="num">01 / 05</span><b class="core">24H</b><span class="lab" data-en="daily access">acesso diário</span>
+        <h3 data-en="Open 24 hours. <span class='y'>Every day.</span>">Aberto 24 horas. <span class="y">Todos os dias.</span></h3>
+        <p data-en="Access at any hour, seven days a week.">Acesso a qualquer hora, sete dias por semana.</p>
+      </li>
+      <li class="pt">
+        <span class="num">02 / 05</span><b class="core">43</b><span class="lab" data-en="machines">máquinas</span>
+        <h3 data-en="Equipment <span class='y'>for every goal.</span>">Equipamento <span class="y">para cada objetivo.</span></h3>
+        <p data-en="Guided, free weights, cardio and functional.">Guiadas, peso livre, cardio e funcional.</p>
+      </li>
+      <li class="pt">
+        <span class="num">03 / 05</span><b class="core core--s">08–21</b><span class="lab" data-en="reception">receção</span>
+        <h3 data-en="Reception with <span class='y'>set hours.</span>">Receção com <span class="y">horário definido.</span></h3>
+        <p data-en="The first workout is booked within this period.">O primeiro treino marca-se neste período.</p>
+        <p class="pt-meta"><span data-en="Mon–Fri 08:00–21:00 · Sat 09:00–13:00">Seg–Sex 08:00–21:00 · Sáb 09:00–13:00</span></p>
+      </li>
+      <li class="pt">
+        <span class="num">04 / 05</span><b class="core">4,7</b><span class="lab" data-en="on Google">no Google</span>
+        <h3 data-en="Rated by <span class='y'>those who train.</span>">Avaliado por <span class="y">quem treina.</span></h3>
+        <p data-en="Average member rating on Google.">Nota média dos sócios no Google.</p>
+      </li>
+      <li class="pt pt--cta">
+        <span class="num">05 / 05</span><b class="core">1.º</b><span class="lab" data-en="first workout">primeiro treino</span>
+        <h3 data-en="Book your <span class='y'>first workout.</span>">Marque o seu <span class="y">primeiro treino.</span></h3>
+        <p data-en="Choose the day and time. We confirm by message.">Escolha o dia e a hora. Confirmamos por mensagem.</p>
+        <div class="pt-act"><a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035" target="_blank" rel="noopener"><span data-en="Get directions">Como chegar</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/></svg></a></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -255,7 +238,6 @@
         <button type="button" class="map-lock" data-en="Tap to explore the map">Toque para explorar o mapa</button>
       </div>
     </div>
-    <div class="hours-wrap" style="margin-top:clamp(24px,3vw,40px)"><div class="hours-card"><h3 data-en="Gym access">Acesso ao ginásio</h3><ul class="hours"><li><span data-en="Every day">Todos os dias</span><b data-en="24 hours">24 horas</b></li></ul></div><div class="hours-card"><h3 data-en="Reception">Receção</h3><ul class="hours" data-en="&lt;li&gt;&lt;span&gt;Monday to Friday&lt;/span&gt;&lt;b&gt;08:00–21:00&lt;/b&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Saturday&lt;/span&gt;&lt;b&gt;09:00–13:00&lt;/b&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Sunday&lt;/span&gt;&lt;b&gt;Closed&lt;/b&gt;&lt;/li&gt;"><li><span>Segunda-feira a sexta</span><b>08:00–21:00</b></li><li><span>Sábado</span><b>09:00–13:00</b></li><li><span>Domingo</span><b>Fechada</b></li></ul></div></div>
     <p style="margin-top:16px"><span class="chip chip--note" data-en="Sample hours, to be confirmed with the gym">Horário de exemplo, a confirmar com o ginásio</span></p>
   </div>
 </section>
@@ -278,54 +260,43 @@
 </div></div>
   </div>
 </section>
+</div>
 
 </main>
-<section class="sheet sheet--y final-cta" aria-labelledby="final-titulo">
+
+<footer class="site-footer foot2">
+  <div class="hazard-bar hazard-bar--full" aria-hidden="true"></div>
+  <div class="foot-giant" aria-hidden="true">WE GOT THIS · WE GOT THIS · WE GOT THIS</div>
   <div class="wrap">
-    <p class="eyebrow" data-en="First workout">Primeiro treino</p>
-    <h2 id="final-titulo" class="rv" data-en="Schedule your first workout.">Agende o seu primeiro treino.</h2>
-    <p class="lead rv" data-en="Choose a day and a time within the reception hours. We confirm by message.">Escolha um dia e uma hora dentro do horário da receção. Confirmamos por mensagem.</p>
-    <div class="actions rv" style="--d:.1s">
-      <a class="btn btn--ink btn--big" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn--ghost btn--big" href="tel:+351961382108"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>961 382 108</span></a>
-    </div>
-  </div>
-</section>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
+    <div class="foot-row">
       <div class="foot-brand">
         <a class="brand" href="maia.html" aria-label="EVOXFIT Fitness Health Club Maia, página inicial" data-en-aria="EVOXFIT Fitness Health Club Maia, home"><img src="assets/img/logo-evoxfit-128.png" width="40" height="40" alt=""><span class="sub">MAIA</span></a>
-        <p data-en="WE GOT THIS">WE GOT THIS</p>
         <p class="small">R. Eng. Frederico Ulrich 1636, 4470-605 Maia</p>
       </div>
-      <div><h3 data-en="Pages">Páginas</h3><ul><li><a href="maia.html" data-en="Home">Início</a></li>
+      <ul class="foot-links"><li><a href="maia.html" data-en="Home">Início</a></li>
 <li><a href="o-ginasio.html" data-en="The gym">O ginásio</a></li>
+<li><a href="aulas.html" data-en="Classes">Aulas</a></li>
 <li><a href="maquinas.html" data-en="Equipment">Máquinas</a></li>
 <li><a href="equipa.html" data-en="Team">Equipa</a></li>
 <li><a href="primeiro-treino.html" data-en="First workout">Primeiro treino</a></li>
-<li><a href="contactos.html" data-en="Contact">Contactos</a></li></ul></div>
-      <div><h3 data-en="Contact">Contactos</h3><ul>
+<li><a href="contactos.html" data-en="Contact">Contactos</a></li></ul>
+      <ul class="foot-links foot-links--c">
         <li><a href="tel:+351961382108" data-en="Call 961 382 108">Ligar 961 382 108</a></li>
         <li><a href="https://wa.me/351961382108?text=Olá!%20Gostaria%20de%20obter%20mais%20informações%20sobre%20o%20EVOXFIT%20Fitness%20Health%20Club%20Maia." data-wa="Olá! Gostaria de obter mais informações sobre o EVOXFIT Fitness Health Club Maia." data-wa-en="Hello! I would like to obtain more information about EVOXFIT Fitness Health Club Maia." target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://www.instagram.com/evoxfit.maia/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.google.com/maps/place/Evox+Fit+Maia/@41.2648302,-8.633035,17z" target="_blank" rel="noopener" data-en="Google reviews">Avaliações no Google</a></li>
-        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
-      </ul></div>
-      <div><h3 data-en="Find us">Onde estamos</h3><ul>
         <li><a href="https://www.google.com/maps/dir/?api=1&destination=41.2648302,-8.633035" target="_blank" rel="noopener" data-en="Get directions">Como chegar</a></li>
-        <li><a href="contactos.html" data-en="Opening hours">Horários</a></li>
-      </ul></div>
+        <li><a href="index.html" data-en="Switch gym">Mudar de ginásio</a></li>
+      </ul>
     </div>
-    <div class="uno-band" id="uno">
-      <span class="uno-big" aria-hidden="true">UNO.</span>
-      <div><p class="uno-by"><span data-en="Website created by">Website criado pela</span> <b>UNO Studio</b></p><p class="small" data-en="Digital marketing studio. Strategy, content, image and websites.">Estúdio de marketing digital. Estratégia, conteúdo, imagem e websites.</p></div>
-      <a class="btn btn--y btn--sm" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" data-en="See our portfolio">Ver o nosso portefólio</a>
-    </div>
-    <div class="footer-bottom">
+    <div class="foot-bottom2">
       <span>© <span data-year>2026</span> EVOXFIT Fitness Health Club Maia · <span data-en="3D scenes are illustrative; photos and posters belong to EVOXFIT.">Cenas 3D ilustrativas; fotografias e cartazes são da EVOXFIT.</span></span>
-      <a class="uno-link" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" data-en="UNO Studio portfolio">Portefólio UNO Studio</a>
     </div>
+    <a class="uno-bw" id="uno" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" aria-label="UNO Studio, ver o nosso portefólio" data-en-aria="UNO Studio, see our portfolio">
+      <span class="uno-bw-k" data-en="Website created by">Website criado pela</span>
+      <span class="uno-bw-big" aria-hidden="true">UNO STUDIO</span>
+      <span class="uno-bw-t" data-en="Digital marketing studio · Strategy, content, image and websites">Estúdio de marketing digital · Estratégia, conteúdo, imagem e websites</span>
+      <span class="uno-bw-go"><span data-en="See our portfolio">Ver o nosso portefólio</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+    </a>
   </div>
 </footer>
 <div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:+351961382108" aria-label="Ligar" data-en-aria="Call"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arr"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
@@ -333,6 +304,6 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/anim.js" defer></script>
 <script src="assets/js/agendar.js" defer></script>
-<script src="assets/js/disco.js" defer></script>
+<script src="assets/js/fx.js" defer></script>
 </body>
 </html>
