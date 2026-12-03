@@ -314,7 +314,7 @@ BGV = '''<div class="bgv" aria-hidden="true">
 </div>
 '''
 
-YBAND = '''<div class="yband" aria-hidden="true" data-marq="fwd" data-speed="46"><div class="marq-in"><div class="marq-unit"><span class="yf1">EVOXFIT</span><i></i><span class="yf2">EVOXFIT</span><i></i><span class="yf3">EVOXFIT</span><i></i><span class="yf4">EVOXFIT</span><i></i><span class="yf5">EVOXFIT</span><i></i><span class="yf6">EVOXFIT</span><i></i></div></div></div>'''
+YBAND = '''<div class="yband" aria-hidden="true" data-marq="fwd" data-speed="26"><div class="marq-in"><div class="marq-unit"><span class="yf1">EVOXFIT</span><i></i><span class="yf2">EVOXFIT</span><i></i><span class="yf3">EVOXFIT</span><i></i><span class="yf4">EVOXFIT</span><i></i><span class="yf5">EVOXFIT</span><i></i><span class="yf6">EVOXFIT</span><i></i></div></div></div>'''
 
 def darken_sheets(html):
     """v4: todas as folhas simples passam a escuras (paleta preto + amarelo)."""
@@ -478,7 +478,7 @@ def build():
             page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")}">\n' + BGV_LITE + intro + body + '\n'
                     + '\n<script src="assets/js/config.js"></script>\n<script src="assets/js/main.js"></script>\n</body>\n</html>\n')
         else:
-            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")} page-{meta["nav"]}">\n' + BGV + intro + header(meta['nav'])
+            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")} page-{meta["nav"]}">\n' + (BGV if meta.get('body') == 'page-home' else BGV_LITE) + intro + header(meta['nav'])
                     + '\n<main id="conteudo">\n' + body + '\n</main>\n'
                     + (final_cta() if meta.get('cta', True) else '') + '\n' + footer(meta['nav']) + meta.get('extra_js', '') + '\n</body>\n</html>\n')
         page = subst(page)

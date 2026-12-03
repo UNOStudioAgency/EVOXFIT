@@ -73,15 +73,18 @@ function marquees(lenis) {
     const unit = inner.firstElementChild;
     const fill = () => { while (inner.scrollWidth < innerWidth * 2.4 + unit.offsetWidth * 2) inner.appendChild(unit.cloneNode(true)); };
     fill();
-    return { el, inner, unit, dir, x: 0, speed: parseFloat(el.dataset.speed || "60") };
+    return { el, inner, unit, dir, x: 0, vis: true, speed: parseFloat(el.dataset.speed || "60") };
   });
   if (!rows.length) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const r = rows.find((q) => q.el === e.target); if (r) r.vis = e.isIntersecting; }), { rootMargin: "80px" });
+  rows.forEach((r) => io.observe(r.el));
   let vel = 0;
   gsap.ticker.add((_, dt) => {
     const v = lenis ? lenis.velocity : 0;
     vel += (v - vel) * 0.1;
-    const boost = 1 + Math.min(5, Math.abs(vel) * 0.35);
+    const boost = 1 + Math.min(0.8, Math.abs(vel) * 0.05);
     rows.forEach((r) => {
+      if (!r.vis) return;
       const w = r.unit.offsetWidth || 1;
       r.x += r.dir * r.speed * (dt / 1000) * (reduce ? 0 : boost);
       if (r.dir < 0 && r.x <= -w) r.x += w;
@@ -119,8 +122,15 @@ function background() {
     if (reduce) video.removeAttribute("autoplay"); else { play(); document.addEventListener("visibilitychange", () => { if (document.hidden) video.pause(); else play(); }); }
   }
   if (reduce) return;
-  // a imagem avança ligeiramente com o scroll e escurece depois do hero para o conteúdo ler bem
-  gsap.fromTo(video, { scale: 1.02 }, { scale: 1.14, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
+  // depois de o conteúdo cobrir o vídeo, o vídeo pára e os desfoques saem: o scroll fica muito mais leve
+  const html = document.documentElement;
+  if (home && video) {
+    ScrollTrigger.create({
+      trigger: ".after-hero", start: "top 62%",
+      onEnter: () => { html.classList.add("still"); video.pause(); },
+      onLeaveBack: () => { html.classList.remove("still"); const p = video.play(); if (p && p.catch) p.catch(() => {}); },
+    });
+  }
   if (home) {
     const dim = { v: 0.12 };
     gsap.to(dim, { v: 0.4, ease: "none", onUpdate: () => bg.style.setProperty("--dim", dim.v.toFixed(3)), scrollTrigger: { trigger: ".vhero", start: "top top", end: "bottom 20%", scrub: true } });
@@ -158,15 +168,11 @@ function glass() {
 function photos() {
   const strip = document.querySelector(".photos [data-strip]");
   if (!strip || reduce) return;
+  // no telemóvel a galeria é só arrastar (sem animações nem automático)
+  if (matchMedia("(max-width:820px), (pointer:coarse)").matches) return;
   const cards = $$(".photos [data-strip] > button");
   // cada fotografia entra inclinada e desliza dentro da moldura enquanto passa no ecrã
-  gsap.from(cards, { y: 36, rotate: (i) => (i % 2 ? 3 : -3), scale: 0.88, autoAlpha: 0, duration: 1, ease: "expo.out", stagger: 0.09, scrollTrigger: { trigger: strip, start: "top 88%", once: true } });
-  cards.forEach((btn) => {
-    const img = btn.querySelector("img");
-    if (!img) return;
-    gsap.set(img, { scale: 1.3 });
-    gsap.fromTo(img, { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: strip, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-  });
+  gsap.from(cards, { y: 24, rotate: (i) => (i % 2 ? 2 : -2), scale: 0.92, autoAlpha: 0, duration: 0.7, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: strip, start: "top 108%", once: true } });
   // slideshow automático: a fita anda sozinha e o scroll da página acelera-a (a descer avança, a subir recua)
   const max = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
   let pos = strip.scrollLeft, dir = 1, visible = false, hold = 0, lastY = window.scrollY, last = performance.now();
@@ -202,7 +208,7 @@ function footer() {
 function cards() {
   if (reduce) return;
   $$(".pts-grid .pt").forEach((el, i) => {
-    gsap.from(el, { y: 60, autoAlpha: 0, duration: 0.9, ease: "power3.out", delay: (i % 3) * 0.06, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    gsap.from(el, { y: 36, autoAlpha: 0, duration: 0.6, ease: "power3.out", delay: (i % 3) * 0.04, scrollTrigger: { trigger: el, start: "top 108%", once: true } });
   });
 }
 
