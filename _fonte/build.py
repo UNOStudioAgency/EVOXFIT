@@ -433,6 +433,8 @@ def write_config_js():
     with open(os.path.join(OUT, 'assets', 'js', 'config.js'), 'w', encoding='utf-8') as f:
         f.write('/* Gerado por _fonte/build.py a partir de _fonte/site.json — não editar à mão */\nwindow.EVOX = ' + json.dumps(cfg, ensure_ascii=False) + ';\n')
 
+VER = ''
+
 def write_preload():
     """Lista tudo o que o site inteiro usa (menos a página de escolha) para o pré-carregar enquanto a pessoa escolhe."""
     refs = {}
@@ -458,12 +460,31 @@ def write_preload():
     for u in sorted(refs):
         if re.search(r'\.(mp4|webm|html)$', u) or u.endswith('og.png') or not os.path.exists(os.path.join(OUT, u)):
             continue
-        files.append([u, os.path.getsize(os.path.join(OUT, u))])
+        files.append([u + ('?v=' + VER if re.search(r'\.(css|js)$', u) else ''), os.path.getsize(os.path.join(OUT, u))])
     vids = {k: [f'assets/video/{n}', os.path.getsize(os.path.join(OUT, 'assets', 'video', n))]
             for k, n in (('m', 'evox-hero-720.mp4'), ('w', 'evox-hero.webm'), ('d', 'evox-hero.mp4')) if os.path.exists(os.path.join(OUT, 'assets', 'video', n))}
     man = {"pages": pages, "files": files, "video": vids}
     tpl = open(os.path.join(HERE, 'preload.tpl.js'), encoding='utf-8').read()
     open(os.path.join(OUT, 'assets', 'js', 'preload.js'), 'w', encoding='utf-8').write(tpl.replace('/*MANIFEST*/null', json.dumps(man, ensure_ascii=False)))
+
+def asset_version():
+    """Identificador das folhas de estilo e scripts: muda sempre que algum muda, para os telemóveis não ficarem com versões antigas."""
+    import hashlib
+    h = hashlib.sha1()
+    for sub in ('css', 'js'):
+        for f in sorted(glob.glob(os.path.join(OUT, 'assets', sub, '*'))):
+            if os.path.basename(f) == 'preload.js':
+                continue
+            h.update(open(f, 'rb').read())
+    return h.hexdigest()[:8]
+
+def version_pages():
+    v = asset_version()
+    for path in glob.glob(os.path.join(OUT, '*.html')):
+        html = open(path, encoding='utf-8').read()
+        html = re.sub(r'((?:src|href)="assets/(?:css|js)/[^"?#]+\.(?:css|js))"', lambda m: m.group(1) + '?v=' + v + '"', html)
+        open(path, 'w', encoding='utf-8').write(html)
+    return v
 
 def build():
     write_config_js()
@@ -485,7 +506,10 @@ def build():
         page = darken_sheets(page)
         open(os.path.join(OUT, meta['file']), 'w', encoding='utf-8').write(page)
         print('ok', meta['file'])
+    global VER
+    VER = asset_version()
     write_preload()
+    version_pages()
 
 if __name__ == '__main__':
     build()
