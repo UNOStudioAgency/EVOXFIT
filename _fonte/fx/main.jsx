@@ -92,6 +92,22 @@ function marquees(lenis) {
 }
 
 /* ---------- Fundo em vídeo (fixo, atrás de todo o site) + hero ---------- */
+/* ---------- Desempenho: modo leve em aparelhos fracos ou quando a fluidez cai ---------- */
+function perf() {
+  const html = document.documentElement, c = navigator.connection || {};
+  if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || c.saveData) html.classList.add("lite");
+  let n = 0, t0 = 0;
+  const tick = (t) => {
+    if (document.hidden) { n = 0; t0 = 0; return requestAnimationFrame(tick); }
+    if (!t0) t0 = t;
+    n++;
+    if (t - t0 < 2400) return requestAnimationFrame(tick);
+    if (n / ((t - t0) / 1000) < 42) html.classList.add("lite");
+  };
+  const run = () => setTimeout(() => requestAnimationFrame(tick), 1200);
+  if (document.readyState === "complete") run(); else window.addEventListener("load", run, { once: true });
+}
+
 function background() {
   const bg = document.querySelector(".bgv");
   if (!bg) return;
@@ -100,7 +116,7 @@ function background() {
   if (video) {
     video.muted = true;
     const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
-    if (reduce) video.removeAttribute("autoplay"); else { play(); document.addEventListener("visibilitychange", () => { if (!document.hidden) play(); }); }
+    if (reduce) video.removeAttribute("autoplay"); else { play(); document.addEventListener("visibilitychange", () => { if (document.hidden) video.pause(); else play(); }); }
   }
   if (reduce) return;
   // a imagem avança ligeiramente com o scroll e escurece depois do hero para o conteúdo ler bem
@@ -192,6 +208,7 @@ function cards() {
 
 function boot() {
   document.documentElement.classList.add("fx");
+  perf();
   const lenis = smooth();
   islands();
   magnet();

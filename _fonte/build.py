@@ -176,6 +176,14 @@ def subst(text):
 WA_MSG_PT = "Olá! Gostaria de obter mais informações sobre o EVOXFIT Fitness Health Club Maia."
 WA_MSG_EN = "Hello! I would like to obtain more information about EVOXFIT Fitness Health Club Maia."
 
+def gate_script(m):
+    f = m.get('file')
+    if f == 'index.html' or f == '404.html':
+        return ''
+    if f == 'maia.html':
+        return ('<script>try{if(!sessionStorage.getItem("evox-gate")&&location.search.indexOf("skipgate")<0){location.replace("index.html")}}catch(e){}</script>')
+    return '<script>try{sessionStorage.setItem("evox-gate","1")}catch(e){}</script>'
+
 def head(m):
     ld = ''
     if m.get('ldjson'):
@@ -203,6 +211,7 @@ def head(m):
 <link rel="icon" href="assets/img/logo-evoxfit-128.png" type="image/png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-anim")</script>
+{gate_script(m)}
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v4.css">
 <link rel="stylesheet" href="assets/js/fx.css">
@@ -289,6 +298,11 @@ def watermark():
     url = S.get('portefolio_url') or '#uno'
     ext = ' target="_blank" rel="noopener"' if S.get('portefolio_url') else ''
     return f'<a class="uno-wm" href="{url}"{ext} aria-label="Website por UNO Studio" data-en-aria="Website by UNO Studio" title="Website por UNO Studio"><span>UNO</span><i></i></a>'
+
+BGV_LITE = '''<div class="bgv" aria-hidden="true">
+  <img class="bgv-video" src="assets/video/evox-hero-poster.jpg" alt="" width="1280" height="720" decoding="async">
+  <div class="bgv-shade"></div><div class="bgv-dim"></div>
+</div>'''
 
 BGV = '''<div class="bgv" aria-hidden="true">
   <video class="bgv-video" muted loop playsinline autoplay preload="auto" poster="assets/video/evox-hero-poster.jpg" tabindex="-1">
@@ -419,6 +433,38 @@ def write_config_js():
     with open(os.path.join(OUT, 'assets', 'js', 'config.js'), 'w', encoding='utf-8') as f:
         f.write('/* Gerado por _fonte/build.py a partir de _fonte/site.json — não editar à mão */\nwindow.EVOX = ' + json.dumps(cfg, ensure_ascii=False) + ';\n')
 
+def write_preload():
+    """Lista tudo o que o site inteiro usa (menos a página de escolha) para o pré-carregar enquanto a pessoa escolhe."""
+    refs = {}
+    pages = []
+    for path in sorted(glob.glob(os.path.join(OUT, '*.html'))):
+        name = os.path.basename(path)
+        if name in ('index.html', '404.html'):
+            continue
+        pages.append(name)
+        html = open(path, encoding='utf-8').read()
+        for u in re.findall(r'(?:src|href|poster)="(assets/[^"#?]+)"', html):
+            refs[u] = 1
+    for css in glob.glob(os.path.join(OUT, 'assets', 'css', '*.css')) + glob.glob(os.path.join(OUT, 'assets', 'js', '*.css')):
+        txt = open(css, encoding='utf-8').read()
+        for u in re.findall(r'url\(["\']?([^)"\'#?]+)', txt):
+            if u.startswith('data:') or u.startswith('http'):
+                continue
+            full = os.path.normpath(os.path.join(os.path.dirname(css), u))
+            rel = os.path.relpath(full, OUT).replace(os.sep, '/')
+            if os.path.exists(full):
+                refs[rel] = 1
+    files = []
+    for u in sorted(refs):
+        if re.search(r'\.(mp4|webm|html)$', u) or u.endswith('og.png') or not os.path.exists(os.path.join(OUT, u)):
+            continue
+        files.append([u, os.path.getsize(os.path.join(OUT, u))])
+    vids = {k: [f'assets/video/{n}', os.path.getsize(os.path.join(OUT, 'assets', 'video', n))]
+            for k, n in (('m', 'evox-hero-720.mp4'), ('w', 'evox-hero.webm'), ('d', 'evox-hero.mp4')) if os.path.exists(os.path.join(OUT, 'assets', 'video', n))}
+    man = {"pages": pages, "files": files, "video": vids}
+    tpl = open(os.path.join(HERE, 'preload.tpl.js'), encoding='utf-8').read()
+    open(os.path.join(OUT, 'assets', 'js', 'preload.js'), 'w', encoding='utf-8').write(tpl.replace('/*MANIFEST*/null', json.dumps(man, ensure_ascii=False)))
+
 def build():
     write_config_js()
     gal = gallery_html(); fotos = fotos_html()
@@ -429,7 +475,7 @@ def build():
         body = body.replace('{{GALERIA}}', gal).replace('{{FOTOS}}', fotos)
         intro = UNO if meta.get('intro') else ''
         if meta.get('bare'):
-            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")}">\n' + BGV + intro + body + '\n'
+            page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")}">\n' + BGV_LITE + intro + body + '\n'
                     + '\n<script src="assets/js/config.js"></script>\n<script src="assets/js/main.js"></script>\n</body>\n</html>\n')
         else:
             page = (head(meta) + f'\n<body class="{meta.get("body", "page-inner")} page-{meta["nav"]}">\n' + BGV + intro + header(meta['nav'])
@@ -439,6 +485,7 @@ def build():
         page = darken_sheets(page)
         open(os.path.join(OUT, meta['file']), 'w', encoding='utf-8').write(page)
         print('ok', meta['file'])
+    write_preload()
 
 if __name__ == '__main__':
     build()

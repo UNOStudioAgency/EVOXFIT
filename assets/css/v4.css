@@ -355,3 +355,23 @@ body{background:transparent}
 @media (prefers-reduced-motion:reduce){.uno-bw::after{animation:none}}
 .mobile-menu .top button,.mobile-menu .top .close,.mobile-menu [data-menu-close]{color:#0b0b0d}
 .mobile-menu .top button svg{stroke:#0b0b0d;color:#0b0b0d}
+
+/* ---------- escolha do ginásio: barra do pré-carregamento do site ---------- */
+.gate-load{display:flex;align-items:center;gap:14px;align-self:center;width:min(520px,100%);padding:11px 18px;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(10,10,16,.4);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);transition:opacity .6s,transform .6s var(--ease)}
+.gate-load[hidden]{display:none}
+.gate-load .gl-bar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.gate-load .gl-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffe36b,#ffc400);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.gate-load .gl-n{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--y)}
+.gate-load.is-done{opacity:.75}
+.gate-load.is-done .gl-t{color:var(--y)}
+@media (max-width:560px){.gate-load{letter-spacing:.06em;font-size:11px;padding:10px 14px}}
+
+/* ---------- modo leve: computadores fracos ou sem fluidez (sem desfoques, vídeo mais calmo) ---------- */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite{--glass:rgba(8,8,14,.7)}
+html.lite .hdr-pill,html.lite .dock,html.lite .lang,html.lite .gate-load{background-color:rgba(10,10,16,.82)}
+html.lite #marcar,html.lite .pt:nth-child(3),html.lite .hours-card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 42%),rgba(7,7,12,.8)}
+html.lite #marcar .book,html.lite #marcar [data-book]{background:rgba(255,255,255,.07)}
+html.lite .uno-bw{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,242,255,.9))}
+html.lite .uno-bw::after,html.lite .btn::after{animation:none}
+html.lite .marq-row--b{background:rgba(5,5,10,.8)}

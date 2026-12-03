@@ -14,6 +14,7 @@
 <link rel="icon" href="assets/img/logo-evoxfit-128.png" type="image/png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js-anim")</script>
+
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v4.css">
 <link rel="stylesheet" href="assets/js/fx.css">
@@ -21,14 +22,9 @@
 </head>
 <body class="page-gate">
 <div class="bgv" aria-hidden="true">
-  <video class="bgv-video" muted loop playsinline autoplay preload="auto" poster="assets/video/evox-hero-poster.jpg" tabindex="-1">
-    <source src="assets/video/evox-hero-720.mp4" type="video/mp4" media="(max-width:760px)">
-    <source src="assets/video/evox-hero.webm" type="video/webm">
-    <source src="assets/video/evox-hero.mp4" type="video/mp4">
-  </video>
+  <img class="bgv-video" src="assets/video/evox-hero-poster.jpg" alt="" width="1280" height="720" decoding="async">
   <div class="bgv-shade"></div><div class="bgv-dim"></div>
-</div>
-<main class="gate" id="conteudo">
+</div><main class="gate" id="conteudo">
   <header class="gate-head">
     <img src="assets/img/logo-evoxfit-128.png" width="46" height="46" alt="">
     <span class="gname">EVOXFIT Fitness Health Club<small>AVEIRO · MAIA</small></span>
@@ -63,8 +59,15 @@
     </a>
   </div>
 
+  <div class="gate-load" data-load hidden role="status" aria-live="polite">
+    <span class="gl-t" data-load-t>A preparar o site…</span>
+    <span class="gl-bar" aria-hidden="true"><i data-load-bar></i></span>
+    <span class="gl-n" data-load-n>0 %</span>
+  </div>
+
   <p class="gate-foot"><span data-en="WE GOT THIS">WE GOT THIS</span><a class="uno-link" href="https://uno-creative.framer.website/" target="_blank" rel="noopener" data-en="UNO Studio portfolio">Portefólio UNO Studio</a></p>
 </main>
+<script src="assets/js/preload.js" defer></script>
 
 
 <script src="assets/js/config.js"></script>
