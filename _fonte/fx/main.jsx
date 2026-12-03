@@ -42,7 +42,7 @@ function islands() {
   document.body.appendChild(host);
   createRoot(host).render(
     <>
-      {fine && <TargetCursor targetSelector={TARGETS} cursorColor="#ffd21f" size={26} cornerSize={8} thickness={2} padding={4} dotSize={3} spinDuration={2.4} />}
+      {fine && <TargetCursor targetSelector={TARGETS} cursorColor="#ffd21f" size={26} cornerSize={8} thickness={2} padding={4} dotSize={0} spinDuration={2.4} hideDefaultCursor={false} />}
       <ClickSpark sparkColor="#ffd21f" sparkSize={10} sparkRadius={22} sparkCount={8} duration={450} />
     </>
   );
@@ -151,15 +151,27 @@ function photos() {
     gsap.set(img, { scale: 1.3 });
     gsap.fromTo(img, { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: strip, start: "top bottom", end: "bottom top", scrub: 0.6 } });
   });
-  // o deslize da página faz a fita andar para o lado, até o visitante pegar nela
-  let driven = true;
-  const stop = () => { driven = false; strip.classList.remove("is-driven"); };
-  ["pointerdown", "wheel", "touchstart", "keydown"].forEach((ev) => strip.addEventListener(ev, stop, { passive: true, once: true }));
-  document.querySelectorAll("[data-strip-prev],[data-strip-next]").forEach((b) => b.addEventListener("click", stop, { once: true }));
-  strip.classList.add("is-driven");
-  ScrollTrigger.create({
-    trigger: strip, start: "top bottom", end: "bottom top", scrub: 0.6,
-    onUpdate: (self) => { if (driven) strip.scrollLeft = self.progress * Math.max(0, strip.scrollWidth - strip.clientWidth); },
+  // slideshow automático: a fita anda sozinha e o scroll da página acelera-a (a descer avança, a subir recua)
+  const max = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
+  let pos = strip.scrollLeft, dir = 1, visible = false, hold = 0, lastY = window.scrollY, last = performance.now();
+  const BASE = 46; // píxeis por segundo em repouso
+  const pause = (ms = 3800) => { hold = performance.now() + ms; strip.classList.remove("is-driven"); };
+  ["pointerdown", "wheel", "touchstart", "keydown", "focusin"].forEach((ev) => strip.addEventListener(ev, () => pause(), { passive: true }));
+  strip.addEventListener("pointerenter", () => { if (matchMedia("(hover:hover)").matches) pause(1500); }, { passive: true });
+  document.querySelectorAll("[data-strip-prev],[data-strip-next]").forEach((b) => b.addEventListener("click", () => pause(), { passive: true }));
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.15 }).observe(strip);
+  gsap.ticker.add(() => {
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dy = window.scrollY - lastY; lastY = window.scrollY;
+    if (!visible) return;
+    if (now < hold) { pos = strip.scrollLeft; return; }
+    if (!strip.classList.contains("is-driven")) { pos = strip.scrollLeft; strip.classList.add("is-driven"); }
+    // o scroll empurra a fita no seu sentido; sem scroll, segue a direção do slideshow
+    const push = Math.max(-1400, Math.min(1400, (dy / Math.max(dt, 0.001)) * 0.9));
+    pos += dir * BASE * dt + push * dt;
+    const m = max();
+    if (pos <= 0) { pos = 0; dir = 1; } else if (pos >= m) { pos = m; dir = -1; }
+    strip.scrollLeft = pos;
   });
 }
 

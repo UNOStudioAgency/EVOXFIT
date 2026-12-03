@@ -21,12 +21,13 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 html.fx{scroll-behavior:auto}
 
-/* cursor normal com o tema EVOX (seta amarela); sobre botões e ligações passa a ser o alvo animado (React Bits) */
+/* cursor EVOX em todo o site: seta amarela; sobre botões e ligações a seta inverte (preta com contorno amarelo).
+   Os cantos animados do React Bits continuam a envolver o botão, por cima da seta. */
 @media (hover:hover) and (pointer:fine){
-  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 22 22'%3E%3Cpath d='M2 1.5 19 9.5 11.4 11.6 8.9 19.5Z' fill='%23ffd21f' stroke='%231b1b1f' stroke-width='1.6' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2,auto}
-  a,button,summary,label,select,[role=button],.book-day,.book-slot,.pick label{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 22 22'%3E%3Cpath d='M2 1.5 19 9.5 11.4 11.6 8.9 19.5Z' fill='%23ffd21f' stroke='%231b1b1f' stroke-width='1.6' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2,pointer}
-  input,textarea{cursor:text}
-  .book-day[disabled],button:disabled{cursor:not-allowed}
+  html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 22 22'%3E%3Cpath d='M2 1.5 19 9.5 11.4 11.6 8.9 19.5Z' fill='%23ffd21f' stroke='%231b1b1f' stroke-width='1.6' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2,auto!important}
+  a,a *,button,button *,summary,summary *,label,label *,select,[role=button],[role=button] *,.book-day,.book-day *,.book-slot,.pick label,.btn,.btn *,.cursor-target{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 22 22'%3E%3Cpath d='M2 1.5 19 9.5 11.4 11.6 8.9 19.5Z' fill='%231b1b1f' stroke='%23ffd21f' stroke-width='1.8' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2,pointer!important}
+  input:not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit]),textarea{cursor:text!important}
+  .book-day[disabled],.book-day[disabled] *,button:disabled,button:disabled *{cursor:not-allowed!important}
 }
 
 
@@ -145,7 +146,7 @@ html.fx{scroll-behavior:auto}
 .uno-bw:hover{transform:translateY(-4px);box-shadow:0 22px 50px -20px rgba(255,255,255,.4)}
 .uno-bw-k{grid-area:k;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#4a4a50}
 .uno-bw-big{grid-area:big;font-size:clamp(46px,9.4vw,150px);font-weight:900;font-stretch:122%;letter-spacing:-.05em;line-height:.88;color:#09090b;padding:.04em 0}
-.uno-bw-t{grid-area:t;font-size:clamp(13px,1.2vw,16px);color:#4a4a50;max-width:46ch}
+.uno-bw-t{grid-area:t;font-size:clamp(13px,1.2vw,16px);color:#2a2a30;max-width:46ch}
 .uno-bw-go{grid-area:go;align-self:end;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#09090b;color:#fff;font-weight:700;font-size:15px;transition:background .3s,color .3s}
 .uno-bw-go svg{width:18px;height:18px;transform:rotate(45deg);transition:transform .4s var(--ease)}
 .uno-bw:hover .uno-bw-go{background:var(--y);color:#09090b}
@@ -305,21 +306,42 @@ body{background:transparent}
 .mobile-menu .lang [aria-pressed=true],.mobile-menu .lang .on{background:#0b0b0d;color:var(--y)}
 .mobile-menu .brand,.mobile-menu .brand *{color:#0b0b0d}
 
-/* receção: fundo mais escuro para não confundir */
+/* receção: mais escura que o resto para ler bem, mas com o mesmo vidro (o vídeo continua a ver-se) */
 #marcar,.pt:nth-child(3),.hours-card{
-  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0) 40%),rgba(4,4,8,.86);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%),rgba(7,7,12,.52);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
 }
-#marcar .book,#marcar [data-book]{background:rgba(255,255,255,.06)}
+/* bloco de escolha do dia e da hora: o mesmo vidro arredondado, sem caixa cinzenta */
+#marcar .book,#marcar [data-book]{
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.16);border-radius:var(--r-l,26px);
+  padding:clamp(16px,2vw,26px);
+  -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 50px -30px rgba(0,0,0,.8);
+}
+#marcar .book-k{color:rgba(255,255,255,.78)}
+#marcar .book-day,#marcar .book-slot{
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.22);color:#fff;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+}
+#marcar .book-day small,#marcar .book-day em{color:rgba(255,255,255,.78)}
+#marcar .book-day:hover:not([disabled]),#marcar .book-slot:hover{border-color:var(--y);background:linear-gradient(160deg,rgba(255,210,31,.26),rgba(255,255,255,.06))}
+#marcar .book-day[aria-checked=true],#marcar .book-slot[aria-checked=true]{background:linear-gradient(160deg,#ffe36b,#ffc400);color:#14120a;border-color:rgba(255,255,255,.6);box-shadow:0 8px 24px -8px rgba(255,210,31,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+#marcar .book-day[aria-checked=true] small,#marcar .book-day[aria-checked=true] em{color:rgba(20,18,10,.78)}
+#marcar .book-day[disabled]{background:transparent;border:1px dashed rgba(255,255,255,.28);color:rgba(255,255,255,.55)}
+#marcar .book-note,#marcar .book-empty{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#marcar .book-bar .bar-track{background:rgba(255,255,255,.18)}
 
 /* UNO STUDIO em cristal, branco a dominar e mais pequeno */
 .uno-bw{
   position:relative;overflow:hidden;isolation:isolate;
   grid-template-columns:1fr auto;grid-template-areas:"k go" "big go" "t go";gap:2px 20px;
   padding:clamp(14px,1.8vw,24px) clamp(18px,2.4vw,32px);border-radius:var(--r-m);
-  background:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.84) 38%,rgba(228,236,255,.82) 62%,rgba(255,255,255,.94) 100%);
-  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
-  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(135deg,rgba(255,255,255,.74) 0%,rgba(255,255,255,.5) 38%,rgba(214,226,255,.48) 62%,rgba(255,255,255,.7) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
+  border:1px solid rgba(255,255,255,.8);
   box-shadow:inset 0 1px 0 #fff,inset 0 -22px 34px -22px rgba(120,150,255,.38),inset 0 0 0 1px rgba(255,255,255,.4),0 18px 44px -18px rgba(255,255,255,.35),0 24px 50px -26px rgba(0,0,0,.7);
 }
 .uno-bw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.75) 30.5%,transparent 36%,transparent 58%,rgba(180,200,255,.28) 58.4%,transparent 64%),radial-gradient(260px circle at var(--mx,70%) var(--my,0%),rgba(255,255,255,.9),transparent 70%)}
