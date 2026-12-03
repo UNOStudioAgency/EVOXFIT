@@ -389,3 +389,10 @@ html:is(.lite,.still) .marq-row--b{background:rgba(5,5,10,.8)}
   .pt--cta .pt-act{flex-direction:column}
   .pt--cta .pt-act .btn{width:100%}
 }
+
+/* ---------- v4.4 · alvos de toque (mínimo ~44 px em ecrãs de toque) ---------- */
+@media (pointer:coarse){
+  .lang button{padding:12px 16px}
+  .foot-links a,.foot-links--c a{display:inline-flex;align-items:center;min-height:44px}
+  .link{display:inline-flex;align-items:center;min-height:44px}
+}
