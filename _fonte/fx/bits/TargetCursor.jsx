@@ -112,7 +112,7 @@ const TargetCursor = ({
       }
       const selector = scope ? '[data-target-cursor-scope]' : 'html';
       const rule =
-        s.hideDefaultCursor && pointer.inside ? `${selector}, ${selector} * { cursor: none !important; }` : '';
+        s.hideDefaultCursor && pointer.inside && target ? `${selector}, ${selector} * { cursor: none !important; }` : '';
       if (style.textContent !== rule) style.textContent = rule;
     };
 
@@ -128,6 +128,7 @@ const TargetCursor = ({
     const lockOn = next => {
       if (next === target) return;
       target = next;
+      hideCursor();
       if (target) {
         const angle = turn.x;
         quarter = Math.round(angle / QUARTER);
@@ -252,7 +253,7 @@ const TargetCursor = ({
         root.style.setProperty('--target-cursor-color', color);
         lastColor = color;
       }
-      root.style.opacity = Math.max(0, Math.min(1, presence.x)).toFixed(3);
+      root.style.opacity = Math.max(0, Math.min(1, Math.min(presence.x, lock.x * 1.4))).toFixed(3);
 
       const resting =
         !pointer.inside &&

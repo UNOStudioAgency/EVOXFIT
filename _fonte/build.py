@@ -300,6 +300,8 @@ BGV = '''<div class="bgv" aria-hidden="true">
 </div>
 '''
 
+YBAND = '''<div class="yband" aria-hidden="true" data-marq="fwd" data-speed="46"><div class="marq-in"><div class="marq-unit"><span class="yf1">EVOXFIT</span><i></i><span class="yf2">EVOXFIT</span><i></i><span class="yf3">EVOXFIT</span><i></i><span class="yf4">EVOXFIT</span><i></i><span class="yf5">EVOXFIT</span><i></i><span class="yf6">EVOXFIT</span><i></i></div></div></div>'''
+
 def darken_sheets(html):
     """v4: todas as folhas simples passam a escuras (paleta preto + amarelo)."""
     def fix(m):
@@ -317,7 +319,7 @@ def footer(active):
     dock = '' if active == 'treino' else (f'<div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:{S["telefone_e164"]}" aria-label="Ligar" data-en-aria="Call">{ICON["phone"]}</a>'
                                            f'<a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span>{ICON["arrow"]}</a></div>')
     return f'''<footer class="site-footer foot2">
-  <div class="hazard-bar hazard-bar--full" aria-hidden="true"></div>
+  {YBAND}
   <div class="foot-giant" aria-hidden="true">WE GOT THIS · WE GOT THIS · WE GOT THIS</div>
   <div class="wrap">
     <div class="foot-row">

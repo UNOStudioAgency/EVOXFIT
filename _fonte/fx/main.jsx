@@ -121,7 +121,6 @@ function hero() {
   const tl = gsap.timeline({ delay: 0.25 });
   tl.from(root.querySelector(".eyebrow"), { y: 24, autoAlpha: 0, duration: 0.8, ease: "power3.out" })
     .from(root.querySelectorAll(".vhero-in h1 .ln > span"), { yPercent: 115, duration: 1.05, ease: "expo.out", stagger: 0.1 }, "-=.5")
-    .fromTo(root.querySelector(".hazard-bar"), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "expo.inOut" }, "-=.7")
     .from(root.querySelectorAll(".vhero-actions > *"), { y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }, "-=.6")
     .from(tag, { autoAlpha: 0, duration: 0.8 }, "-=.3");
 }
@@ -137,6 +136,31 @@ function glass() {
     el.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
     el.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
   }, { passive: true });
+}
+
+/* ---------- O mundo EVOXFIT: as fotografias reagem ao scroll ---------- */
+function photos() {
+  const strip = document.querySelector(".photos [data-strip]");
+  if (!strip || reduce) return;
+  const cards = $$(".photos [data-strip] > button");
+  // cada fotografia entra inclinada e desliza dentro da moldura enquanto passa no ecrã
+  gsap.from(cards, { y: 36, rotate: (i) => (i % 2 ? 3 : -3), scale: 0.88, autoAlpha: 0, duration: 1, ease: "expo.out", stagger: 0.09, scrollTrigger: { trigger: strip, start: "top 88%", once: true } });
+  cards.forEach((btn) => {
+    const img = btn.querySelector("img");
+    if (!img) return;
+    gsap.set(img, { scale: 1.3 });
+    gsap.fromTo(img, { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: strip, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+  });
+  // o deslize da página faz a fita andar para o lado, até o visitante pegar nela
+  let driven = true;
+  const stop = () => { driven = false; strip.classList.remove("is-driven"); };
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach((ev) => strip.addEventListener(ev, stop, { passive: true, once: true }));
+  document.querySelectorAll("[data-strip-prev],[data-strip-next]").forEach((b) => b.addEventListener("click", stop, { once: true }));
+  strip.classList.add("is-driven");
+  ScrollTrigger.create({
+    trigger: strip, start: "top bottom", end: "bottom top", scrub: 0.6,
+    onUpdate: (self) => { if (driven) strip.scrollLeft = self.progress * Math.max(0, strip.scrollWidth - strip.clientWidth); },
+  });
 }
 
 /* ---------- Rodapé: faixa WE GOT THIS desliza com o scroll ---------- */
@@ -163,6 +187,7 @@ function boot() {
   background();
   hero();
   glass();
+  photos();
   footer();
   cards();
   window.addEventListener("load", () => ScrollTrigger.refresh());
