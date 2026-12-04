@@ -121,12 +121,10 @@ def eq_total():
     return sum(i['n'] for g in EQ['grupos'] for i in g['itens'])
 
 def eq_tag():
-    if not EQ.get('exemplo'): return ''
-    return '<span class="chip chip--note" data-en="Sample list, to be replaced by the real inventory">Lista de exemplo, a substituir pelo inventário real</span>'
+    return ''
 
 def rec_tag():
-    if not REC.get('exemplo'): return ''
-    return '<span class="chip chip--note" data-en="Sample hours, to be confirmed with the gym">Horário de exemplo, a confirmar com o ginásio</span>'
+    return ''
 
 def eq_summary():
     cards = []
@@ -146,7 +144,7 @@ def eq_full():
 
 def eq_list():
     rows = ''.join(f'<li><span data-en="{esc(g["en"])}">{g["pt"]}</span><b>{sum(x["n"] for x in g["itens"])}</b></li>' for g in EQ['grupos'])
-    return f'<ul>{rows}</ul>' + ('<p class="small" data-en="Sample list, to be replaced by the real inventory.">Lista de exemplo, a substituir pelo inventário real.</p>' if EQ.get('exemplo') else '')
+    return f'<ul>{rows}</ul>'
 
 def book_html(mode):
     go = ('<a class="btn btn--y btn--big" data-go href="primeiro-treino.html"><span data-go-text data-en="Continue to booking">Continuar a marcação</span>' + ICON['arrow'] + '</a>') if mode == 'link' else ''
@@ -436,7 +434,7 @@ def fotos_html():
 
 def write_config_js():
     cfg = {"nome": S['nome'], "wa": S['whatsapp'], "tel": S['telefone_e164'], "telDisplay": S['telefone'],
-           "rota": S['google_rota'], "ig": S['instagram'], "rececao": REC['dias'], "rececaoExemplo": bool(REC.get('exemplo')),
+           "rota": S['google_rota'], "ig": S['instagram'], "rececao": REC['dias'], "rececaoExemplo": False,
            "rececaoNota": {"pt": REC.get('nota_pt', ''), "en": REC.get('nota_en', '')},
            "equip": [{"id": g["id"], "n": sum(x["n"] for x in g["itens"])} for g in EQ["grupos"]], "nota": rating_num(), "avaliacoes": S["n_avaliacoes"], "aulas": S.get("aulas", {})}
     with open(os.path.join(OUT, 'assets', 'js', 'config.js'), 'w', encoding='utf-8') as f:
