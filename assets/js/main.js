@@ -85,6 +85,19 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
+  /* a barra inferior só aparece quando não há nenhum "marcar primeiro treino" à vista na página */
+  if (dock && "IntersectionObserver" in window) {
+    var zones = [].slice.call(document.querySelectorAll('.btn[href*="primeiro-treino"], .btn[href*="#marcar"], #marcar, #treino-form, [data-hide-dock]')).filter(function (el) {
+      return !el.closest(".dock, .mobile-menu, .hdr, .foot-links");
+    });
+    var seen = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      dock.classList.toggle("is-away", seen.size > 0);
+    }, { threshold: 0 });
+    zones.forEach(function (z) { io.observe(z); });
+  }
+
   /* ---------- Transições entre páginas (cortina amarela) ---------- */
   if (!reduce && "animate" in document.body) {
     var veil = document.createElement("div");

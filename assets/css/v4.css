@@ -396,3 +396,35 @@ html:is(.lite,.still) .marq-row--b{background:rgba(5,5,10,.8)}
   .foot-links a,.foot-links--c a{display:inline-flex;align-items:center;min-height:44px}
   .link{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* ---------- v4.5 · cartões mais chamativos, menos texto, barra inferior inteligente ---------- */
+.dock{transition:transform .45s var(--ease),opacity .3s}
+.dock.is-away{transform:translateY(calc(100% + 40px))!important;opacity:0;pointer-events:none}
+.pt .pt-meta{font:600 13px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-top:2px}
+html:is(.lite,.still) .hdr .hdr-pill,html:is(.lite,.still) .hdr.solid .hdr-pill{background-color:rgba(10,10,16,.9)!important}
+@media (max-width:820px){
+  .hdr .hdr-pill{background-color:rgba(10,10,16,.88)}
+}
+@media (max-width:560px){
+  .pts-grid{gap:10px}
+  .pt{align-items:flex-start;justify-content:flex-start}
+  .pt .core{font-size:clamp(46px,16vw,70px);line-height:.9;letter-spacing:-.03em}
+  .pt .core--s{font-size:clamp(34px,11.5vw,50px)}
+  .pt h3{font-size:16px;margin-top:10px}
+  /* quadrado amarelo -> retângulo com a largura de dois quadrados */
+  .pts-grid .pt.pt--cta{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;align-items:center;padding:18px 16px}
+  .pts-grid .pt.pt--cta .num{grid-column:1/-1}
+  .pts-grid .pt.pt--cta .core{grid-column:1;grid-row:2/4;font-size:clamp(64px,22vw,92px)}
+  .pts-grid .pt.pt--cta .lab{grid-column:2;grid-row:2;margin:0;align-self:end}
+  .pts-grid .pt.pt--cta h3{grid-column:2;grid-row:3;margin:2px 0 0;align-self:start;font-size:18px}
+  .pts-grid .pt.pt--cta .pt-act{grid-column:1/-1;margin-top:12px;flex-direction:row;gap:8px}
+  .pts-grid .pt.pt--cta .pt-act .btn{flex:1 1 auto;width:auto;min-width:0;padding:13px 12px;font-size:14px;white-space:nowrap;justify-content:center}
+  .pts-grid .pt.pt--cta .pt-act .btn:first-child{flex:1.6 1 0}
+  .pts-grid .pt.pt--cta .pt-act .btn:last-child{flex:1 1 0}
+  .pts-grid .pt.pt--cta .pt-act .btn:first-child svg{display:none}
+  .pts-grid .pt.pt--cta .pt-act .btn{gap:6px;padding:13px 8px}
+}
+
+/* v4.6 — Instagram na barra inferior */
+.dock .call.ig{flex:none;width:52px;padding:0}
+.dock .call.ig svg,.dock .call svg{width:22px;height:22px}

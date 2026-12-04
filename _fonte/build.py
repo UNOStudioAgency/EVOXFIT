@@ -94,6 +94,14 @@ def rec_line():
     en = ' · '.join(f'{lab(a, b, ABB_EN)} {k.replace("; ", " and ")}' for a, b, k in sp)
     return f'<span data-en="{esc(en)}">{pt}</span>'
 
+def rec_days():
+    """Só os dias em que a receção abre, ex.: Seg–Sáb (sem horas)."""
+    def lab(a, b, ab): return ab[a] if a == b else ab[a] + '–' + ab[b]
+    sp = [(a, b) for a, b, k in _spans(REC['dias']) if k]
+    if not sp: return ''
+    a, b = sp[0][0], sp[-1][1]
+    return f'<span data-en="{esc(lab(a, b, ABB_EN))}">{lab(a, b, ABB_PT)}</span>'
+
 def eq_legend():
     out = []
     for g in EQ['grupos']:
@@ -165,7 +173,7 @@ def subst(text):
         '{{ig}}': S['instagram'], '{{rota}}': S['google_rota'], '{{ficha}}': S['google_ficha'],
         '{{mapa}}': S['google_mapa_embed'], '{{nota}}': S['nota'], '{{n}}': str(S['n_avaliacoes']),
         '{{data_av}}': S['avaliacoes_data'], '{{EQ_TOTAL}}': str(eq_total()),
-        '{{REC_LINE}}': rec_line(), '{{REC_CORE}}': rec_core(), '{{EQ_LEGEND}}': eq_legend(), '{{BOOK}}': book_html('link'), '{{BOOK_FORM}}': book_html('form'), '{{HOURS}}': hours_html(),
+        '{{REC_LINE}}': rec_line(), '{{REC_DAYS}}': rec_days(), '{{REC_CORE}}': rec_core(), '{{EQ_LEGEND}}': eq_legend(), '{{BOOK}}': book_html('link'), '{{BOOK_FORM}}': book_html('form'), '{{HOURS}}': hours_html(),
         '{{EQ_SUMMARY}}': eq_summary(), '{{EQ_LIST}}': eq_list(), '{{PORTFOLIO_LINK}}': portfolio_link('uno-link'), '{{EQ_FULL}}': eq_full(), '{{EQ_TAG}}': eq_tag(), '{{RECECAO_TAG}}': rec_tag(), '{{TEAM}}': team_html(),
         '{{PORTEFOLIO}}': S.get('portefolio_url') or '#uno',
     }
@@ -331,6 +339,7 @@ def footer(active):
     PORT_EXT = ' target="_blank" rel="noopener"' if S.get('portefolio_url') else ''
     pages = '\n'.join(f'<li><a href="{href}" data-en="{en}">{pt}</a></li>' for key, href, pt, en in NAV)
     dock = '' if active == 'treino' else (f'<div class="dock" aria-label="Ações rápidas" data-en-aria="Quick actions"><a class="btn btn--ghost call" href="tel:{S["telefone_e164"]}" aria-label="Ligar" data-en-aria="Call">{ICON["phone"]}</a>'
+                                           f'<a class="btn btn--ghost call ig" href="{S["instagram"]}" target="_blank" rel="noopener" aria-label="Instagram">{ICON["ig"]}</a>'
                                            f'<a class="btn btn--y" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span>{ICON["arrow"]}</a></div>')
     return f'''<footer class="site-footer foot2">
   {YBAND}
