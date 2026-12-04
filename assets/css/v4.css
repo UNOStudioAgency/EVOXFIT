@@ -428,3 +428,8 @@ html:is(.lite,.still) .hdr .hdr-pill,html:is(.lite,.still) .hdr.solid .hdr-pill{
 /* v4.6 — Instagram na barra inferior */
 .dock .call.ig{flex:none;width:52px;padding:0}
 .dock .call.ig svg,.dock .call svg{width:22px;height:22px}
+
+/* v4.7 — marcação só na página própria; aqui apenas botões */
+.marcar-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.marcar-cta .btn-row{margin:0}
+@media (max-width:560px){.marcar-cta{flex-direction:column;align-items:stretch}.marcar-cta .btn-row{flex-direction:column}.marcar-cta .btn{width:100%;justify-content:center}}

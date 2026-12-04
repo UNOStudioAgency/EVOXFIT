@@ -144,15 +144,16 @@
 </section>
 
 <section class="sheet sheet--dark" id="marcar" aria-labelledby="marcar-titulo">
-  <div class="wrap split">
+  <div class="wrap marcar-cta">
     <div>
       <p class="eyebrow" data-en="First workout">Primeiro treino</p>
-      <h2 id="marcar-titulo" class="rv" data-en="Book within <span class='y'>reception hours.</span>">Marque nas <span class="y">horas da receção.</span></h2>
-      <p class="lead rv" style="margin-top:22px;--d:.08s" data-en="Choose the day and time. Only times when the reception is open are available.">Escolha o dia e a hora. Só estão disponíveis as horas em que a receção está aberta.</p>
-      <p class="rv" style="margin:22px 0 0;--d:.14s">{{RECECAO_TAG}}</p>
-      <p class="small rv" style="margin-top:22px;--d:.18s" data-en="Location: {{morada}}, Maia.">Localização: {{morada}}, Maia.</p>
+      <h2 id="marcar-titulo" class="rv" data-en="Ready to <span class='y'>start?</span>">Pronto para <span class="y">começar?</span></h2>
+      <p class="rv" style="margin:18px 0 0;--d:.1s">{{RECECAO_TAG}}</p>
     </div>
-    <div class="rv" style="--d:.1s">{{BOOK}}</div>
+    <div class="btn-row rv" style="--d:.14s">
+      <a class="btn btn--y btn--big" href="primeiro-treino.html"><span data-en="Book first workout">Marcar primeiro treino</span>{{icon:arrow}}</a>
+      <a class="btn" href="{{rota}}" target="_blank" rel="noopener"><span data-en="Get directions">Como chegar</span>{{icon:pin}}</a>
+    </div>
   </div>
 </section>
 </div>
